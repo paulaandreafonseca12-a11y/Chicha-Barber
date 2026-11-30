@@ -188,7 +188,7 @@
 
                     <tbody>
 
-                    {% for existencias in existenciass %}
+                    {% for existencias in existencias %}
 
                     <tr data-estado="{% if existencias.codigo_producto.estado %}activo{% else %}inactivo{% endif %}"
                         data-stock-bajo="{% if existencias.cantidad_actual <= existencias.stock_min %}1{% else %}0{% endif %}">

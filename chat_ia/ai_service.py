@@ -55,8 +55,14 @@ def obtener_respuesta_ia(
             top_p=0.9,
             messages=messages
         )
+        if not respuesta.choices:
+            return "❌ El servicio no devolvió una respuesta."
 
-        return respuesta.choices[0].message.content.strip()
+        contenido = getattr(respuesta.choices[0].message, "content", None)
+        if not contenido or not contenido.strip():
+            return "❌ El servicio devolvió una respuesta vacía."
+
+        return contenido.strip()
 
     except Exception as e:
         return f"❌ Error: {e}"

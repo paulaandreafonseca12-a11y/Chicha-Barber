@@ -39,7 +39,7 @@ def lista_adquisiciones(request):
 
 
 # ==========================================================
-# ➕ REGISTRAR Compras
+# ➕ REGISTRAR COMPRA
 # ==========================================================
 
 @admin_required
@@ -78,7 +78,7 @@ def registrar_adquisicion(request):
         with transaction.atomic():
             compra_obj = Compra.objects.create(
                 codigo_proveedor=proveedor,
-                observaciones=f"Compras para {producto.nombre}"
+                observaciones=f"Compra para {producto.nombre}"
             )
 
             precio_venta_registrado = (
@@ -99,7 +99,7 @@ def registrar_adquisicion(request):
                 precio_venta=precio_venta_registrado
             )
 
-        messages.success(request, f"Compras #{compra_obj.codigo} registrada con éxito.")
+        messages.success(request, f"Compra #{compra_obj.codigo} registrada con éxito.")
         return redirect('lista_adquisiciones')
 
     proveedores = Proveedor.objects.all().order_by('nombre')
@@ -117,7 +117,7 @@ def registrar_adquisicion(request):
 
 
 # ==========================================================
-# ✏️ EDITAR Compras
+# ✏️ EDITAR COMPRA
 # ==========================================================
 
 @admin_required
@@ -158,7 +158,7 @@ def editar_adquisicion(request, pk):
             if diferencia < 0 and detalle_prod.cantidad_actual < abs(diferencia):
                 messages.error(
                     request,
-                    f"No hay suficiente existencias para reducir esta Compras. Disponible: {detalle_prod.cantidad_actual}"
+                    f"No hay suficientes existencias para reducir esta compra. Disponible: {detalle_prod.cantidad_actual}"
                 )
                 return redirect('editar_adquisicion', pk=pk)
 
@@ -181,7 +181,7 @@ def editar_adquisicion(request, pk):
 
             detalle.codigo_compra.actualizar_total()
 
-        messages.success(request, 'Compras actualizada correctamente.')
+        messages.success(request, 'Compra actualizada correctamente.')
         return redirect('lista_adquisiciones')
 
     proveedores = Proveedor.objects.all().order_by('nombre')
@@ -191,7 +191,7 @@ def editar_adquisicion(request, pk):
         request,
         'compra/compras/editar_compra.html',
         {
-            'titulo': 'Editar Compras',
+            'titulo': 'Editar compra',
             'adquisicion': detalle,
             'proveedores': proveedores,
             'productos': productos,
@@ -200,7 +200,7 @@ def editar_adquisicion(request, pk):
 
 
 # ==========================================================
-# 🗑️ ELIMINAR Compras
+# 🗑️ ELIMINAR COMPRA
 # ==========================================================
 
 @admin_required
@@ -212,7 +212,7 @@ def eliminar_adquisicion(request, pk):
     if detalle_prod.cantidad_actual < detalle.cantidad:
         messages.error(
             request,
-            f"No se puede eliminar la Compras porque el stock actual ({detalle_prod.cantidad_actual}) es menor que la cantidad adquirida ({detalle.cantidad})."
+            f"No se puede eliminar la compra porque el stock actual ({detalle_prod.cantidad_actual}) es menor que la cantidad adquirida ({detalle.cantidad})."
         )
         return redirect('lista_adquisiciones')
 
@@ -230,5 +230,5 @@ def eliminar_adquisicion(request, pk):
         else:
             compra.actualizar_total()
 
-    messages.success(request, 'Compras eliminada correctamente.')
+    messages.success(request, 'Compra eliminada correctamente.')
     return redirect('lista_adquisiciones')

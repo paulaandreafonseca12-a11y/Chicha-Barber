@@ -95,6 +95,14 @@ def _procesar_chat(
             chat.append({"rol": "user", "texto": user_input})
             
             contexto = constructor_contexto()
+            historial = [
+                {
+                    "role": "assistant" if mensaje["rol"] == "ia" else "user",
+                    "content": mensaje["texto"],
+                }
+                for mensaje in chat[:-1]
+                if mensaje.get("rol") in ("ia", "user")
+            ]
             if usar_contexto_base:
                 respuesta = obtener_respuesta_ia(
                     user_input,
