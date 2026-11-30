@@ -79,6 +79,15 @@ class ObtenerRespuestaIATests(SimpleTestCase):
 		mensajes = groq_mock.return_value.chat.completions.create.call_args.kwargs["messages"]
 		self.assertEqual(mensajes[0]["content"], "Contexto administrativo")
 
+	@patch("chat_ia.ai_service.Groq")
+	def test_retorna_mensaje_si_el_servicio_no_devuelve_choices(self, groq_mock):
+		groq_mock.return_value.chat.completions.create.return_value = SimpleNamespace(choices=[])
+
+		with patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}, clear=True):
+			respuesta = obtener_respuesta_ia("Hola")
+
+		self.assertEqual(respuesta, "❌ El servicio no devolvió una respuesta.")
+
 
 class VistaChatAdminTests(SimpleTestCase):
 	def setUp(self):

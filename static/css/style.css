@@ -1255,7 +1255,7 @@ body.theme-light .form-control {
   color: #0f172a !important;
   border-radius: 10px !important;
 }
-body.theme-light .form-control::placeholder { color: #94a3b8 !important; }
+body.theme-light .form-control::placeholder { color: #64748b !important; }
 body.theme-light .form-control:focus {
   background: #ffffff !important;
   color: #0f172a !important;
@@ -1917,7 +1917,7 @@ body.theme-light .chat-input {
 }
 
 body.theme-light .chat-input::placeholder {
-    color: #999 !important;
+    color: #64748b !important;
 }
 
 body.theme-light .chat-input:focus {
@@ -2248,6 +2248,191 @@ body.theme-light .private-perfil__div-1 {
 .private-detalle-notificacion__div-2 { width:56px;height:56px; }
 .private-detalle-notificacion__div-3 { width:56px;height:56px; }
 .private-detalle-notificacion__h6-4 { letter-spacing:0.5px; }
+
+.notification-detail {
+  --notification-detail-accent: #d4af37;
+  --notification-detail-border: rgba(148, 163, 184, 0.2);
+}
+.notification-detail__back {
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease;
+}
+.notification-detail__back:hover,
+.notification-detail__back:focus-visible {
+  color: #d4af37;
+}
+.notification-detail__card {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: linear-gradient(145deg, #1e2227 0%, #14171a 100%);
+  color: #f1f5f9;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34) !important;
+}
+.notification-detail__header {
+  background: linear-gradient(90deg, rgba(255, 193, 7, 0.08), rgba(20, 23, 26, 0.96));
+  color: #f8fafc;
+}
+.notification-detail__header h1 {
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+.notification-detail__icon {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  color: #ffc107;
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.notification-detail__badge {
+  color: #171717;
+  background: #ffc107;
+  font-weight: 600;
+}
+.notification-detail__body {
+  background: transparent;
+}
+.notification-detail__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--notification-detail-border);
+  border-left: 3px solid var(--notification-detail-accent);
+  border-radius: 0.85rem;
+  background: rgba(212, 175, 55, 0.09);
+}
+.notification-detail__message p {
+  color: inherit;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.notification-detail__message-icon {
+  margin-top: 0.25rem;
+  color: var(--notification-detail-accent);
+}
+.notification-detail__date {
+  margin-left: 0.2rem;
+}
+.notification-detail__divider {
+  border-color: var(--notification-detail-border);
+  opacity: 1;
+}
+.notification-detail__list .list-group-item {
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-color: var(--notification-detail-border);
+  background: transparent;
+  color: inherit;
+}
+.notification-detail__list .text-muted {
+  flex: 0 0 auto;
+}
+.notification-detail__list .fw-semibold {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.notification-detail__empty {
+  padding: 1rem 1.15rem;
+  border: 1px dashed var(--notification-detail-border);
+  border-radius: 0.75rem;
+  background: rgba(148, 163, 184, 0.06);
+  line-height: 1.6;
+}
+.notification-detail__actions .btn {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  font-weight: 600;
+}
+.notification-detail__button {
+  border: 1px solid #ffc107;
+  background: #ffc107;
+  color: #171717;
+  box-shadow: 0 5px 16px rgba(212, 175, 55, 0.24);
+}
+.notification-detail__button:hover,
+.notification-detail__button:focus-visible {
+  border-color: #e0a800;
+  background: #e0a800;
+  color: #171717;
+  box-shadow: 0 7px 20px rgba(212, 175, 55, 0.34);
+}
+
+body.theme-light .notification-detail__card {
+  background: linear-gradient(145deg, #fffefa 0%, #f3efe7 100%) !important;
+  color: #30291f;
+  border-color: #ded5c5 !important;
+  box-shadow: 0 14px 34px rgba(44, 36, 25, 0.12) !important;
+}
+body.theme-light .notification-detail__header {
+  background: linear-gradient(105deg, #f4efe3 0%, #dedbd3 60%, #c9c5bd 100%);
+  color: #30291f;
+  border-bottom: 1px solid rgba(121, 89, 35, 0.18);
+}
+body.theme-light .notification-detail__header h1 {
+  color: #30291f;
+}
+body.theme-light .notification-detail__icon {
+  color: #896729;
+  background: rgba(169, 135, 79, 0.12);
+  border-color: rgba(121, 89, 35, 0.22);
+}
+body.theme-light .notification-detail__badge {
+  color: #30291f;
+  background: #e2c783;
+}
+body.theme-light .notification-detail__message {
+  background: #fffaf0;
+  border-color: #f0e2b9;
+  border-left-color: #a9874f;
+}
+body.theme-light .notification-detail__message-icon {
+  color: #8a6f23;
+}
+body.theme-light .notification-detail__divider,
+body.theme-light .notification-detail__list .list-group-item {
+  border-color: #e2e8f0;
+}
+body.theme-light .notification-detail__empty {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+body.theme-light .notification-detail__back {
+  color: #e2e8f0;
+}
+body.theme-light .notification-detail__back:hover,
+body.theme-light .notification-detail__back:focus-visible {
+  color: #f3d87a;
+}
+body.theme-light .notification-detail__button {
+  border-color: #a9874f;
+  background: linear-gradient(135deg, #c4a66a 0%, #a9874f 100%);
+  color: #30291f;
+}
+body.theme-light .notification-detail__button:hover,
+body.theme-light .notification-detail__button:focus-visible {
+  border-color: #b39255;
+  background: linear-gradient(135deg, #d2b77f 0%, #b39255 100%);
+  color: #30291f;
+}
+
+@media (max-width: 575.98px) {
+  .notification-detail {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+  .notification-detail__header,
+  .notification-detail__body {
+    padding: 1.25rem !important;
+  }
+  .notification-detail__list .list-group-item {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .notification-detail__list .fw-semibold {
+    text-align: left;
+  }
+}
 .partials-header__li-2 { background: rgba(255,255,255,0.03); }
 .partials-header__span-3 { font-size:0.65rem; letter-spacing:0.5px; }
 .partials-header__a-4 { color:#126782 !important; }
@@ -7943,4 +8128,18 @@ body.theme-dark .admin-panel-shell main form:not(.d-inline):not(#chatForm) texta
 /* Login: espacio para el ojito de la contraseña */
 #id_password.cb-input {
     padding-right: 2.5rem;
+}
+
+body.client-site.theme-light main .card .text-warning:not(.btn):not(.badge),
+body.client-site.theme-light main #no-results .text-warning {
+  color: #795923 !important;
+}
+
+body.client-site.theme-light main .card .text-white-50,
+body.client-site.theme-light main .image-source-caption {
+  color: #475569 !important;
+}
+
+body.client-site.theme-light main #no-results .text-light {
+  color: #334155 !important;
 }

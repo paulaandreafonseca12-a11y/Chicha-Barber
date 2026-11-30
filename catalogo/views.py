@@ -694,7 +694,7 @@ def eliminar_marca(request, id):
 
 @admin_required
 def lista_existencias(request):
-    existenciass = (
+    existencias = (
         DetalleProducto.objects
         .prefetch_related(
             'producto_principal__codigo_categoria',
@@ -706,12 +706,12 @@ def lista_existencias(request):
 
     context = {
         'titulo': 'Detalle de Productos',
-        'existenciass': existenciass,
-        'total_existencias': existenciass.count(),
+        'existencias': existencias,
+        'total_existencias': existencias.count(),
         'stock_total': sum(
-            existencia.cantidad_actual for existencia in existenciass
+            existencia.cantidad_actual for existencia in existencias
         ),
-        'stock_bajo': existenciass.filter(
+        'stock_bajo': existencias.filter(
             cantidad_actual__lte=10
         ).count(),
     }
