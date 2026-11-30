@@ -80,8 +80,36 @@
         <div class="card-body p-0 tab-content" id="agendaTabContent">
 
             <div class="tab-pane fade show active" id="tab-reservas" role="tabpanel">
+                <!-- Barra de filtros con botones Bootstrap -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 pt-3">
+                    <span class="small text-white-50 fw-semibold">Filtrar por estado:</span>
+
+                    <div id="filtrosEstadoCitas" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar citas por estado">
+                        <button type="button"
+                                class="btn btn-sm btn-outline-info fw-semibold rounded-3 px-3 py-1 active"
+                                data-filtro="todas">
+                            Todas
+                        </button>
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                                data-filtro="reservada">
+                            Reservadas
+                        </button>
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                                data-filtro="confirmada">
+                            Confirmadas
+                        </button>
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                                data-filtro="cancelada">
+                            Canceladas
+                        </button>
+                    </div>
+                </div>
+
                 <div class="table-responsive p-3">
-                    <table class="table table-dark table-hover align-middle mb-0 bg-transparent w-100 reservas-ver-agenda__table-14" data-admin-datatable data-admin-table-actions data-order='[[4, "desc"]]'>
+                    <table id="tablaReservasAgenda" class="table table-dark table-hover align-middle mb-0 bg-transparent w-100 reservas-ver-agenda__table-14" data-admin-datatable data-admin-table-actions data-order='[[4, "desc"]]'>
                         <thead class="reservas-ver-agenda__thead-15">
                             <tr class="text-white-50 border-bottom border-secondary border-opacity-25 text-uppercase fs-8 tracking-wide bg-black bg-opacity-40">
                                 <th class="ps-3 py-3">Cliente</th>
@@ -95,7 +123,8 @@
                         </thead>
                         <tbody>
                             {% for cita in reservas %}
-                            <tr class="align-middle border-bottom border-secondary border-opacity-10 reservas-ver-agenda__tr-16">
+                            <tr class="align-middle border-bottom border-secondary border-opacity-10 reservas-ver-agenda__tr-16"
+                                data-estado="{{ cita.estado|default:'' }}">
                                 <td class="ps-3 fw-medium">{{ cita.nombre_cliente }}</td>
                                 <td>
                                     <span class="fw-bold text-white">
@@ -229,4 +258,52 @@ function abrirModalCancelar(btn) {
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="{% static 'js/datatables.js' %}"></script>
 <script src="{% static 'js/tconf/tconf-tablasAdmin.js' %}"></script>
+<script>
+    $(function () {
+        let filtroEstadoCitaActual = 'todas';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosEstadoCitas button')
+                .removeClass('active btn-outline-info text-info')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-info');
+        }
+
+        const $tablaEl = $('#tablaReservasAgenda');
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable($tablaEl)) {
+            const tabla = $tablaEl.DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaReservasAgenda') {
+                    return true;
+                }
+                if (filtroEstadoCitaActual === 'todas') {
+                    return true;
+                }
+
+                const rowNode = tabla.row(dataIndex).node();
+                const estadoFila = $(rowNode).attr('data-estado');
+                return estadoFila === filtroEstadoCitaActual;
+            });
+
+            $('#filtrosEstadoCitas button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroEstadoCitaActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosEstadoCitas button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaReservasAgenda tbody tr[data-estado]').each(function () {
+                    const estado = $(this).attr('data-estado');
+                    $(this).toggle(filtro === 'todas' || estado === filtro);
+                });
+            });
+        }
+    });
+</script>
 {% endblock scripts %}

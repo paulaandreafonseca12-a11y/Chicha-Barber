@@ -106,6 +106,36 @@
 
         <div class="card-body">
 
+            <!-- Barra superior con botones de filtro Bootstrap -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h6 class="mb-0 fw-bold">
+                    <i class="bi bi-journal-text me-1 text-warning"></i> Historial de Bitácora
+                </h6>
+
+                <div id="filtrosTipoBitacora" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar bitácora por tipo de cambio">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-info fw-semibold rounded-3 px-3 py-1 active"
+                            data-filtro="todos">
+                        Todos
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="entrada">
+                        Entradas
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="salida">
+                        Salidas
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="otro">
+                        Otros
+                    </button>
+                </div>
+            </div>
+
             <div class="table-responsive">
 
                 <table id="tablaBitacora"
@@ -168,7 +198,7 @@
 
                     {% for b in bitacoras %}
 
-                    <tr>
+                    <tr data-tipo-cambio="{% if b.tipo_cambio == 'entrada' %}entrada{% elif b.tipo_cambio == 'salida' %}salida{% else %}otro{% endif %}">
 
                         <!-- CÓDIGO -->
 
@@ -446,5 +476,53 @@
 <script src="{% static 'js/datatables.js' %}"></script>
 
 <script src="{% static 'js/tconf/tconf-tablaBitacora.js' %}"></script>
+<script>
+    $(function () {
+        let filtroTipoBitacoraActual = 'todos';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosTipoBitacora button')
+                .removeClass('active btn-outline-info text-info')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-info');
+        }
+
+        const $tablaEl = $('#tablaBitacora');
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable($tablaEl)) {
+            const tabla = $tablaEl.DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaBitacora') {
+                    return true;
+                }
+                if (filtroTipoBitacoraActual === 'todos') {
+                    return true;
+                }
+
+                const rowNode = tabla.row(dataIndex).node();
+                const tipoFila = $(rowNode).attr('data-tipo-cambio');
+                return tipoFila === filtroTipoBitacoraActual;
+            });
+
+            $('#filtrosTipoBitacora button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroTipoBitacoraActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosTipoBitacora button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaBitacora tbody tr[data-tipo-cambio]').each(function () {
+                    const tipo = $(this).attr('data-tipo-cambio');
+                    $(this).toggle(filtro === 'todos' || tipo === filtro);
+                });
+            });
+        }
+    });
+</script>
 
 {% endblock scripts %}
