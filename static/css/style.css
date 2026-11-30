@@ -8143,3 +8143,22 @@ body.client-site.theme-light main .image-source-caption {
 body.client-site.theme-light main #no-results .text-light {
   color: #334155 !important;
 }
+
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-length label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-search label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-info {
+  color: #334155 !important;
+}
+
+@media (max-width: 575.98px) {
+  .admin-panel-shell main .dt-container .dt-search,
+  .admin-panel-shell main .dt-container .dt-length {
+    text-align: left !important;
+  }
+
+  .admin-panel-shell main .dt-container .dt-search input {
+    width: 100%;
+    margin-left: 0 !important;
+    margin-top: 0.25rem;
+  }
+}
