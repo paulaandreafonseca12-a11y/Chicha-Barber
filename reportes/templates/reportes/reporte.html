@@ -69,8 +69,8 @@
       <div class="col-lg-6">
         <div class="rep-card">
           <div class="rep-card-head"><i class="bi bi-bag-check"></i> Ventas <span class="rep-count" id="c-ventas">0</span></div>
-          <div class="table-responsive rep-tabla">
-            <table class="table table-hover align-middle mb-0">
+          <div class="table-responsive rep-tabla p-3">
+            <table id="tablaReporteVentas" class="table table-hover align-middle mb-0 w-100" data-no-datatable>
               <thead><tr><th>Código</th><th>Cliente</th><th>Estado</th><th class="text-end">Total</th></tr></thead>
               <tbody id="t-ventas"></tbody>
             </table>
@@ -82,8 +82,8 @@
       <div class="col-lg-6">
         <div class="rep-card">
           <div class="rep-card-head"><i class="bi bi-truck"></i> Compras <span class="rep-count" id="c-compras">0</span></div>
-          <div class="table-responsive rep-tabla">
-            <table class="table table-hover align-middle mb-0">
+          <div class="table-responsive rep-tabla p-3">
+            <table id="tablaReporteCompras" class="table table-hover align-middle mb-0 w-100" data-no-datatable>
               <thead><tr><th>Código</th><th>Proveedor</th><th class="text-end">Total</th></tr></thead>
               <tbody id="t-compras"></tbody>
             </table>
@@ -95,8 +95,8 @@
       <div class="col-12">
         <div class="rep-card">
           <div class="rep-card-head"><i class="bi bi-calendar2-check"></i> Reservas <span class="rep-count" id="c-reservas">0</span></div>
-          <div class="table-responsive rep-tabla">
-            <table class="table table-hover align-middle mb-0">
+          <div class="table-responsive rep-tabla p-3">
+            <table id="tablaReporteReservas" class="table table-hover align-middle mb-0 w-100" data-no-datatable>
               <thead><tr><th>Servicio</th><th>Cliente</th><th>Estado</th><th>Fecha</th></tr></thead>
               <tbody id="t-reservas"></tbody>
             </table>
@@ -134,9 +134,9 @@
                    display:flex; align-items:center; gap:8px; }
   .rep-card-head i { color:#ffc107; font-size:1.15rem; }
   .rep-count { background:#f1f3f5; color:#495057; border-radius:999px; padding:1px 11px; font-size:.8rem; font-weight:700; }
-  .rep-tabla { max-height:340px; }
-  .rep-tabla thead th { position:sticky; top:0; background:#f8f9fa; font-size:.75rem;
-                        text-transform:uppercase; letter-spacing:.4px; color:#6c757d; z-index:1; }
+  .rep-tabla { overflow-x:auto; }
+  .rep-tabla thead th { background:#f8f9fa; font-size:.75rem;
+                        text-transform:uppercase; letter-spacing:.4px; color:#6c757d; }
   .rep-tabla tbody td { font-size:.9rem; }
   .rep-tabla tbody tr:hover { background:#fff8e1; }
 
@@ -243,6 +243,70 @@ function params() {
   return '';
 }
 
+function destruirTablaReporte(selector) {
+  if (window.jQuery && $.fn.DataTable && $.fn.DataTable.isDataTable(selector)) {
+    $(selector).DataTable().destroy();
+  }
+}
+
+function inicializarTablaReporte(selector, titulo) {
+  if (!window.jQuery || !$.fn.DataTable) return;
+  const $tabla = $(selector);
+  if (!$tabla.length) return;
+
+  const fechaHoy = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '-');
+  const fechaConHora = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  $tabla.DataTable({
+    language: {
+      processing: "Procesando...",
+      lengthMenu: "Mostrar _MENU_ registros",
+      zeroRecords: "No se encontraron resultados",
+      emptyTable: "Sin datos",
+      info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+      infoEmpty: "Mostrando registros del 0 al 0 de un total de 0 registros",
+      infoFiltered: "(filtrado de un total de _MAX_ registros)",
+      search: "Buscar:",
+      paginate: { first: "Primero", last: "Último", next: "Siguiente", previous: "Anterior" }
+    },
+    responsive: true,
+    autoWidth: false,
+    pageLength: 5,
+    lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "Todos"]],
+    dom: "<'row align-items-center g-2 mb-3'<'col-12 col-sm-auto'l><'col-12 col-sm text-center'B><'col-12 col-sm-auto'f>>" +
+         "<'row'<'col-12'tr>>" +
+         "<'row align-items-center mt-2'<'col-sm-5'i><'col-sm-7 d-flex justify-content-sm-end'p>>",
+    buttons: [
+      {
+        extend: "excelHtml5",
+        text: '<i class="bi bi-file-earmark-excel me-1"></i>Excel',
+        className: "btn btn-sm dt-btn-excel",
+        filename: titulo + " - " + fechaHoy,
+        title: titulo,
+        messageTop: "Exportado el: " + fechaConHora,
+        exportOptions: { columns: ":visible" }
+      },
+      {
+        extend: "pdfHtml5",
+        text: '<i class="bi bi-file-earmark-pdf me-1"></i>PDF',
+        className: "btn btn-sm dt-btn-pdf",
+        filename: titulo + " - " + fechaHoy,
+        title: titulo,
+        messageTop: "Exportado el: " + fechaConHora,
+        exportOptions: { columns: ":visible" }
+      },
+      {
+        extend: "print",
+        text: '<i class="bi bi-printer me-1"></i>Imprimir',
+        className: "btn btn-sm dt-btn-print",
+        title: titulo,
+        messageTop: "Exportado el: " + fechaConHora,
+        exportOptions: { columns: ":visible" }
+      }
+    ]
+  });
+}
+
 async function cargar() {
   const cargando = document.getElementById('cargando');
   const reporte = document.getElementById('reporte');
@@ -265,23 +329,30 @@ async function cargar() {
     document.getElementById('c-compras').textContent = (compras.registros || []).length;
     document.getElementById('c-reservas').textContent = (reservas.registros || []).length;
 
+    destruirTablaReporte('#tablaReporteVentas');
+    destruirTablaReporte('#tablaReporteCompras');
+    destruirTablaReporte('#tablaReporteReservas');
+
     document.getElementById('t-ventas').innerHTML = (ventas.registros || []).length
       ? ventas.registros.map(v => fila([esc(v.codigo), esc(v.cliente), badgeEstado(v.estado_pago), '<span class="fw-bold">' + dinero(v.total) + '</span>'])).join('')
-      : vacio(4);
+      : '';
     document.getElementById('t-compras').innerHTML = (compras.registros || []).length
       ? compras.registros.map(c => fila([esc(c.codigo), esc(c.proveedor), '<span class="fw-bold">' + dinero(c.total) + '</span>'])).join('')
-      : vacio(3);
+      : '';
     document.getElementById('t-reservas').innerHTML = (reservas.registros || []).length
       ? reservas.registros.map(x => fila([esc(x.servicio), esc(x.cliente), badgeEstado(x.estado), fechaCorta(x.fecha)])).join('')
-      : vacio(4);
+      : '';
 
     reporte.classList.remove('d-none');
+    inicializarTablaReporte('#tablaReporteVentas', 'Reporte de Ventas');
+    inicializarTablaReporte('#tablaReporteCompras', 'Reporte de Compras');
+    inicializarTablaReporte('#tablaReporteReservas', 'Reporte de Reservas');
   } catch (e) {
     alert('Error al cargar el reporte: ' + e.message);
   } finally {
     cargando.classList.add('d-none');
   }
 }
-cargar();
+document.addEventListener('DOMContentLoaded', cargar);
 </script>
 {% endblock %}

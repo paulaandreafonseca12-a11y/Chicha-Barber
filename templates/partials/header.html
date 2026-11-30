@@ -136,6 +136,15 @@
         {% else %}
           <a class="btn btn-outline-light rounded-pill px-3 py-2 ms-2" href="{% url 'login' %}">Iniciar Sesi&oacute;n</a>
           <a class="btn btn-info rounded-pill px-3 py-2 text-dark fw-bold" href="{% url 'registro' %}">Registrarse</a>
+          <button type="button"
+                  class="btn btn-outline-warning rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0"
+                  id="publicThemeToggle"
+                  style="width: 44px; height: 44px;"
+                  title="Cambiar a modo claro"
+                  aria-label="Cambiar a modo claro"
+                  aria-pressed="false">
+            <i class="bi bi-brightness-high-fill" id="publicThemeIcon" aria-hidden="true"></i>
+          </button>
         {% endif %}
 
       </div>

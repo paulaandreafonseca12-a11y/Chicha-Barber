@@ -56,11 +56,30 @@
     </div>
 
     <div class="card bg-gradient-dark text-white border border-secondary border-opacity-25 rounded-4 shadow-lg overflow-hidden">
-    <div class="card-header d-flex justify-content-between align-items-center p-4">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3 p-4">
         <h5 class="mb-0 fw-bold">
             <i class="bi bi-images me-2 text-warning"></i>
             Gestión de Carrusel
         </h5>
+
+        <!-- Filtros por estado con Bootstrap (resaltado amarillo) -->
+        <div id="filtrosEstadoCarrusel" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar imágenes del carrusel por estado">
+            <button type="button"
+                    class="btn btn-sm btn-outline-warning fw-semibold rounded-3 px-3 py-1 active"
+                    data-filtro="todas">
+                Todas
+            </button>
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                    data-filtro="activa">
+                Activas
+            </button>
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                    data-filtro="inactiva">
+                Inactivas
+            </button>
+        </div>
     </div>
 
     <div class="card-body p-3">
@@ -81,7 +100,7 @@
                 <tbody>
 
                     {% for item in carruseles %}
-                    <tr>
+                    <tr data-estado="{% if item.estado %}activa{% else %}inactiva{% endif %}">
 
                         <td class="fw-bold text-warning admin-table-code">
                             #{{ item.pk }}
@@ -191,4 +210,52 @@
 
 <!-- Custom Configuración de DataTable -->
 <script src="{% static 'js/tconf/tconf-tablaCarrusel.js' %}"></script>
+<script>
+    $(function () {
+        let filtroCarruselActual = 'todas';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosEstadoCarrusel button')
+                .removeClass('active btn-outline-warning')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-warning');
+        }
+
+        const $tablaEl = $('#tablaCarrusel');
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable($tablaEl)) {
+            const tabla = $tablaEl.DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaCarrusel') {
+                    return true;
+                }
+                if (filtroCarruselActual === 'todas') {
+                    return true;
+                }
+
+                const rowNode = tabla.row(dataIndex).node();
+                const estadoFila = $(rowNode).attr('data-estado');
+                return estadoFila === filtroCarruselActual;
+            });
+
+            $('#filtrosEstadoCarrusel button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroCarruselActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosEstadoCarrusel button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaCarrusel tbody tr[data-estado]').each(function () {
+                    const estado = $(this).attr('data-estado');
+                    $(this).toggle(filtro === 'todas' || estado === filtro);
+                });
+            });
+        }
+    });
+</script>
 {% endblock scripts %}
