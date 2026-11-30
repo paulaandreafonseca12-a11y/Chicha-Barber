@@ -8130,6 +8130,7 @@ body.theme-dark .admin-panel-shell main form:not(.d-inline):not(#chatForm) texta
     padding-right: 2.5rem;
 }
 
+<<<<<<< HEAD
 body.client-site.theme-light main .card .text-warning:not(.btn):not(.badge),
 body.client-site.theme-light main #no-results .text-warning {
   color: #795923 !important;
@@ -8143,3 +8144,125 @@ body.client-site.theme-light main .image-source-caption {
 body.client-site.theme-light main #no-results .text-light {
   color: #334155 !important;
 }
+=======
+body.theme-light.client-site .servicio-item .text-white-50,
+body.theme-light.client-site .buscar-item .text-white-50 {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+body.theme-light.client-site .servicio-item .text-warning,
+body.theme-light.client-site .buscar-item .text-warning {
+  color: #795923 !important;
+  opacity: 1 !important;
+}
+
+/* =====================================================
+   UNIFICACIÓN GLOBAL DE BUSCADOR Y BARRA DATATABLES ADMIN
+   (Mismo estilo limpio que Usuarios registrados)
+   ===================================================== */
+.admin-panel-shell main .dt-container .dt-buttons,
+.admin-panel-shell main .dataTables_wrapper .dt-buttons {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  margin: 2px 0;
+}
+
+.admin-panel-shell main .dt-container .dt-buttons > .btn,
+.admin-panel-shell main .dataTables_wrapper .dt-buttons > .btn {
+  flex: 1 1 110px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.admin-panel-shell main .dt-container .dt-search input,
+.admin-panel-shell main .dt-container .dataTables_filter input,
+.admin-panel-shell main .dataTables_wrapper .dataTables_filter input,
+body.admin-productos-theme .admin-panel-shell main .dt-container .dt-search input,
+body.admin-productos-theme .admin-panel-shell main .dt-container input.form-control {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  border: 1px solid rgba(141, 129, 140, 0.45) !important;
+  border-radius: 5px !important;
+  padding: 4px 10px !important;
+  min-width: 190px;
+  color-scheme: light;
+}
+
+.admin-panel-shell main .dt-container .dt-length select,
+.admin-panel-shell main .dt-container .dataTables_length select,
+.admin-panel-shell main .dataTables_wrapper .dataTables_length select,
+body.admin-productos-theme .admin-panel-shell main .dt-container .dt-length select,
+body.admin-productos-theme .admin-panel-shell main .dt-container select.form-select {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  border: 1px solid rgba(141, 129, 140, 0.45) !important;
+  border-radius: 5px !important;
+  padding: 4px 2.25rem 4px 8px !important;
+  color-scheme: light;
+}
+
+.admin-panel-shell main .dt-container .dt-length select option,
+.admin-panel-shell main .dataTables_wrapper .dataTables_length select option {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+}
+
+.admin-panel-shell main .dt-container .dt-search input::placeholder,
+.admin-panel-shell main .dataTables_wrapper .dataTables_filter input::placeholder {
+  color: #6c757d !important;
+}
+
+.admin-panel-shell main .dt-container .dt-search input:focus,
+.admin-panel-shell main .dt-container .dt-length select:focus,
+.admin-panel-shell main .dataTables_wrapper .dataTables_filter input:focus,
+.admin-panel-shell main .dataTables_wrapper .dataTables_length select:focus {
+  border-color: #22aed1 !important;
+  outline: none !important;
+  box-shadow: 0 0 8px rgba(34, 174, 209, 0.4) !important;
+}
+
+body.theme-dark .admin-panel-shell main .dt-container .dt-length label,
+body.theme-dark .admin-panel-shell main .dt-container .dt-search label,
+body.theme-dark .admin-panel-shell main .dt-container .dt-info,
+body.theme-dark .admin-panel-shell main .dataTables_wrapper label,
+body.theme-dark .admin-panel-shell main .dataTables_wrapper .dataTables_info,
+body.admin-productos-theme .admin-panel-shell main .dt-container .dt-length label,
+body.admin-productos-theme .admin-panel-shell main .dt-container .dt-search label,
+body.admin-productos-theme .admin-panel-shell main .dt-container .dt-info {
+  color: #f1f1f1 !important;
+}
+
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main .dt-container .dt-length label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main .dt-container .dt-search label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main .dt-container .dt-info,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main .dataTables_wrapper label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main .dataTables_wrapper .dataTables_info {
+  color: #334155 !important;
+}
+
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-length label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-search label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-info {
+  color: #334155 !important;
+}
+
+@media (max-width: 575.98px) {
+  .admin-panel-shell main .dt-container .dt-search,
+  .admin-panel-shell main .dt-container .dt-length {
+    text-align: left !important;
+  }
+
+  .admin-panel-shell main .dt-container .dt-search input {
+    width: 100%;
+    margin-left: 0 !important;
+    margin-top: 0.25rem;
+  }
+}
+>>>>>>> 4e82ab7723ee0f510e1d580595a5a54e95542153

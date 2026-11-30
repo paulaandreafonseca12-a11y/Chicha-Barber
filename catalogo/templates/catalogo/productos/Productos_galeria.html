@@ -153,14 +153,14 @@
                                 <div class="card-body d-flex flex-column text-center p-3">
 
                                     <!-- Categoría / Marca -->
-                                    <div class="text-uppercase fw-bold fs-8 text-warning opacity-75 mb-1 text-truncate">
+                                    <div class="text-uppercase fw-bold fs-8 text-warning-emphasis opacity-75 mb-1 text-truncate">
                                         {% if producto.codigo_categoria %}
                                             <span class="producto-categoria">{{ producto.codigo_categoria.nombre }}</span>
                                         {% else %}
                                             <span>Barbería</span>
                                         {% endif %}
                                         {% if producto.codigo_marca %}
-                                            <span class="text-white-50 font-normal">| <span class="producto-marca">{{ producto.codigo_marca.nombre }}</span></span>
+                                            <span class="text-body-secondary font-normal">| <span class="producto-marca">{{ producto.codigo_marca.nombre }}</span></span>
                                         {% endif %}
                                     </div>
 
@@ -223,8 +223,54 @@
 
 
 <!-- ==========================================================
-     ESTILOS CSS ADAPTADOS
+     ESTILOS CSS SOLO PARA MODO CLARO (MODO OSCURO INTACTO)
 ========================================================== -->
+<style>
+    /* 1. Texto "productos disponibles" e íconos/placeholders en text-white-50 */
+    [data-bs-theme="light"] .productos-galeria .text-white-50,
+    body.light-mode .productos-galeria .text-white-50 {
+        color: #6c757d !important;
+    }
+
+    /* 2. Input del buscador y texto blanco dentro de controles claros */
+    [data-bs-theme="light"] .productos-galeria input.text-white,
+    body.light-mode .productos-galeria input.text-white {
+        color: #212529 !important;
+    }
+
+    [data-bs-theme="light"] .productos-galeria input.text-white::placeholder,
+    body.light-mode .productos-galeria input.text-white::placeholder {
+        color: #6c757d !important;
+    }
+
+    /* 3. Selector "Más vendidos" que quedaba oscuro con texto ilegible */
+    [data-bs-theme="light"] .productos-galeria #orden-productos,
+    body.light-mode .productos-galeria #orden-productos {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border-color: #ced4da !important;
+    }
+
+    [data-bs-theme="light"] .productos-galeria #orden-productos option,
+    body.light-mode .productos-galeria #orden-productos option {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+    }
+
+    /* 4. Mejora contraste de amarillos (número 11 y precios) sobre fondo blanco */
+    [data-bs-theme="light"] .productos-galeria .text-warning,
+    body.light-mode .productos-galeria .text-warning {
+        color: #b45309 !important;
+    }
+
+    /* 5. Desplegable de resultados del buscador en modo claro */
+    [data-bs-theme="light"] .productos-galeria #resultados-busqueda .list-group-item,
+    body.light-mode .productos-galeria #resultados-busqueda .list-group-item {
+        background: #ffffff !important;
+        color: #212529 !important;
+        border-color: rgba(180, 83, 9, 0.35) !important;
+    }
+</style>
 
 <!-- ==========================================================
      JAVASCRIPT ORIGINAL INTACTO

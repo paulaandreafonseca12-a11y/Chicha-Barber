@@ -86,6 +86,32 @@
     </div>
 
     <div class="p-4 rounded-3 border border-secondary border-opacity-25 mb-4 admin-theme-table-panel">
+        <!-- Barra superior con botones de filtro Bootstrap -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h6 class="mb-0 fw-bold text-white d-flex align-items-center gap-2">
+                <i class="bi bi-megaphone text-warning"></i>
+                Listado de Promociones
+            </h6>
+
+            <div id="filtrosEstadoPromociones" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar promociones por estado">
+                <button type="button"
+                        class="btn btn-sm btn-outline-info fw-semibold rounded-3 px-3 py-2 active"
+                        data-filtro="todos">
+                    Todos
+                </button>
+                <button type="button"
+                        class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-2"
+                        data-filtro="activo">
+                    Activos
+                </button>
+                <button type="button"
+                        class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-2"
+                        data-filtro="inactivo">
+                    Inactivos
+                </button>
+            </div>
+        </div>
+
         <!-- Tabla de Datos -->
         <div class="table-responsive">
             <table id="tablaPromociones" class="table table-hover align-middle mb-0 w-100 admin-theme-table">
@@ -99,7 +125,8 @@
                 </thead>
                 <tbody>
                     {% for promocion in promociones %}
-                    <tr class="border-bottom border-secondary border-opacity-10">
+                    <tr class="border-bottom border-secondary border-opacity-10"
+                        data-estado="{% if promocion.estado %}activo{% else %}inactivo{% endif %}">
                         <!-- Código Dorado -->
                         <td class="ps-3 fw-bold admin-table-code" style="color: #e5b869;">
                             #PROM-{{ promocion.id|stringformat:"05d" }}
@@ -189,6 +216,52 @@
 
 <script src="{% static 'js/tconf/tconf-tablaPromociones.js' %}"></script>
 <script>
+    $(function () {
+        let filtroEstadoActual = 'todos';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosEstadoPromociones button')
+                .removeClass('active btn-outline-info text-info')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-info');
+        }
+
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable('#tablaPromociones')) {
+            const tabla = $('#tablaPromociones').DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaPromociones') {
+                    return true;
+                }
+                if (filtroEstadoActual === 'todos') {
+                    return true;
+                }
+
+                const rowNode = tabla.row(dataIndex).node();
+                const estadoFila = $(rowNode).attr('data-estado');
+                return estadoFila === filtroEstadoActual;
+            });
+
+            $('#filtrosEstadoPromociones button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroEstadoActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosEstadoPromociones button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaPromociones tbody tr[data-estado]').each(function () {
+                    const estado = $(this).attr('data-estado');
+                    $(this).toggle(filtro === 'todos' || estado === filtro);
+                });
+            });
+        }
+    });
+
     document.getElementById('confirmarEliminacion').addEventListener('show.bs.modal', function (event) {
         const boton = event.relatedTarget;
         if (!boton) return;
