@@ -910,6 +910,39 @@ body.theme-light .dataTables_paginate .pagination .page-item.disabled .page-link
   opacity: 0.6;
 }
 
+/* Filtros uniformes de todas las tablas del panel en modo claro */
+body.theme-light .admin-panel-shell main [id^="filtros"] button,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn {
+  background: #fffefa !important;
+  color: #51452f !important;
+  border: 1px solid #aeb4bc !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .admin-panel-shell main [id^="filtros"] button.active,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn.active,
+body.theme-light .admin-panel-shell main [id^="filtros"] button.btn-outline-info,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn.btn-outline-info,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button.active,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn.active {
+  background: #fffaf0 !important;
+  color: #896729 !important;
+  border: 1px solid #b08d57 !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .admin-panel-shell main [id^="filtros"] button:hover,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn:hover,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button:hover,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn:hover {
+  background: #f7f4ed !important;
+  color: #51452f !important;
+  border-color: #967342 !important;
+}
+
 /* Botones Exportar DataTables */
 .dt-buttons .dt-button.dt-btn-excel,
 .dt-buttons button.dt-btn-excel {
@@ -3514,6 +3547,64 @@ body.admin-productos-theme .table thead th {
 body.admin-productos-theme .table tbody td {
   color: #f8fafc;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+.table-action-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  border: 1px solid #d5d9df !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Paleta clara global para módulos del panel administrativo */
+body.theme-light .admin-panel-shell main .bg-gradient-dark,
+body.theme-light .admin-panel-shell main .bg-gradient-header,
+body.theme-light .admin-panel-shell main .card.bg-dark,
+body.theme-light .admin-panel-shell main .modal-content.bg-dark {
+  background: linear-gradient(145deg, #fffefa 0%, #f3efe7 100%) !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .bg-black,
+body.theme-light .admin-panel-shell main .bg-dark {
+  background: #f5f1e8 !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .accordion,
+body.theme-light .admin-panel-shell main .accordion-item,
+body.theme-light .admin-panel-shell main .accordion-body,
+body.theme-light .admin-panel-shell main .list-group,
+body.theme-light .admin-panel-shell main .list-group-item,
+body.theme-light .admin-panel-shell main .dropdown-menu,
+body.theme-light .admin-panel-shell main .offcanvas,
+body.theme-light .admin-panel-shell main .offcanvas-header {
+  background: #fffefa !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .accordion-button,
+body.theme-light .admin-panel-shell main .dropdown-item,
+body.theme-light .admin-panel-shell main .list-group-item {
+  color: #30291f !important;
+}
+
+body.theme-light .admin-panel-shell main .alert,
+body.theme-light .admin-panel-shell main .alert-dark,
+body.theme-light .admin-panel-shell main .alert-secondary,
+body.theme-light .admin-panel-shell main .toast {
+  background: #fffefa !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
 }
 
 body.admin-productos-theme .form-control:not([type="checkbox"]):not([type="radio"]),
@@ -6615,6 +6706,47 @@ body.theme-light .admin-panel-shell main .admin-theme-table tbody td {
   border-color: #e5ded1 !important;
 }
 
+body.theme-light .admin-panel-shell main .theme-promociones-listado {
+  background: #fffefa !important;
+  border: 1px solid #d9d4ca !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(44, 36, 25, 0.08) !important;
+}
+
+body.theme-light .admin-panel-shell main .promociones-table-title {
+  color: #252b33 !important;
+  font-size: 1.15rem;
+}
+
+body.theme-light #filtrosEstadoPromociones .btn.active {
+  background: #fffaf0 !important;
+  color: #896729 !important;
+  border-color: #b08d57 !important;
+  box-shadow: none;
+}
+
+body.theme-light #filtrosEstadoPromociones .btn:not(.active) {
+  background: #fffefa !important;
+  color: #51452f !important;
+  border-color: #aeb4bc !important;
+}
+
+body.theme-light #tablaPromociones thead,
+body.theme-light #tablaPromociones thead tr,
+body.theme-light #tablaPromociones thead th {
+  background: #f0eee8 !important;
+  color: #51452f !important;
+  border-color: #ded8cc !important;
+}
+
+body.theme-light #tablaPromociones tbody tr {
+  background: #fffefa !important;
+}
+
+body.theme-light #tablaPromociones tbody tr:hover {
+  background: #f7f4ed !important;
+}
+
 body.theme-light .admin-panel-shell main .admin-theme-modal {
   background: linear-gradient(145deg, #fffefa 0%, #f3efe7 100%) !important;
   color: #30291f !important;
@@ -8161,4 +8293,263 @@ body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuar
     margin-left: 0 !important;
     margin-top: 0.25rem;
   }
+}
+
+/* Cabeceras de tablas del panel: estilo marfil compartido en modo claro. */
+body.theme-light .admin-panel-shell main table thead,
+body.theme-light .admin-panel-shell main table thead tr,
+body.theme-light .admin-panel-shell main table thead th,
+body.theme-light .admin-panel-shell main table thead td,
+body.theme-light .admin-panel-shell main table thead.thead-azul,
+body.theme-light .admin-panel-shell main table thead.thead-azul tr,
+body.theme-light .admin-panel-shell main table thead.thead-azul th {
+  background: #e9e2d6 !important;
+  background-color: #e9e2d6 !important;
+  color: #51452f !important;
+  border-color: #ded8cc !important;
+}
+
+body.theme-light .admin-panel-shell main table thead th {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+  font-size: 0.875rem;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable {
+  --dt-column-ordering: 169, 157, 140;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable thead .dt-column-order::before,
+body.theme-light .admin-panel-shell main table.dataTable thead .dt-column-order::after {
+  color: #a99f8d !important;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-orderable-asc .dt-column-order::before,
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-orderable-desc .dt-column-order::after {
+  opacity: 0.55 !important;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-ordering-asc .dt-column-order::before,
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-ordering-desc .dt-column-order::after {
+  opacity: 0.9 !important;
+}
+
+body.theme-light .admin-panel-shell main table thead th.sorting::before,
+body.theme-light .admin-panel-shell main table thead th.sorting::after,
+body.theme-light .admin-panel-shell main table thead th.sorting_asc::before,
+body.theme-light .admin-panel-shell main table thead th.sorting_asc::after,
+body.theme-light .admin-panel-shell main table thead th.sorting_desc::before,
+body.theme-light .admin-panel-shell main table thead th.sorting_desc::after {
+  color: #a99f8d !important;
+  opacity: 0.55 !important;
+}
+
+/* Estados en tablas del panel: píldoras claras con indicador circular. */
+body.theme-light .admin-panel-shell main table tbody td .badge-status-confirmada,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-completada,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-success {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #c9e3d5 !important;
+  color: #087c50 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-cancelada,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #f3d2d2 !important;
+  color: #b42332 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-reservada,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-pendiente,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #f4e6c8 !important;
+  color: #805c1e !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-default,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #e8e5df !important;
+  color: #514b42 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-confirmada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-completada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-success::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #16875b;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-cancelada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-danger::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #c93645;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-reservada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-pendiente::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-warning::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #a47725;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-default::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-secondary::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #756f65;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-confirmada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-completada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-cancelada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-reservada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-pendiente i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-default i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-success i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-danger i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-warning i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-secondary i {
+  display: none;
+}
+
+/* Botones iconográficos de acciones uniformes en las tablas del panel. */
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi),
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi) {
+  width: 46px;
+  min-width: 46px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0 2px;
+  background: #fff !important;
+  color: #51452f !important;
+  border: 1px solid #d5d9df !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+  vertical-align: middle;
+}
+
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi):hover,
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi):hover,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi):focus-visible,
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi):focus-visible {
+  background: #fffaf0 !important;
+  border-color: #bfae91 !important;
+  box-shadow: 0 3px 8px rgba(44, 36, 25, 0.14) !important;
+}
+
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-pencil) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-pencil-fill) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-pencil-square) > i {
+  color: #a47725 !important;
+}
+
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi-trash) > i,
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi-trash-fill) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-trash) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-trash-fill) > i {
+  color: #dc3545 !important;
+}
+
+body.theme-light .admin-panel-shell main table tbody td:has(a.btn:has(> i.bi)),
+body.theme-light .admin-panel-shell main table tbody td:has(button.btn:has(> i.bi)) {
+  min-width: 110px;
+  white-space: nowrap;
+}
+
+.admin-panel-shell main .dt-buttons {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 2px auto;
+}
+
+.admin-panel-shell main .dt-buttons .dt-btn-excel,
+.admin-panel-shell main .dt-buttons .dt-btn-pdf,
+.admin-panel-shell main .dt-buttons .dt-btn-print {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 36px;
+  flex: 0 0 auto !important;
+  padding: 6px 12px !important;
+}
+
+@media (max-width: 575.98px) {
+  .admin-panel-shell main .dt-buttons {
+    margin: 0.5rem auto;
+  }
+}
+
+body.client-site.theme-light main .image-source-caption {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem auto 0 !important;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(137, 103, 41, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.96);
+  color: #60491e !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+  box-shadow: 0 3px 10px rgba(48, 41, 31, 0.14);
 }
