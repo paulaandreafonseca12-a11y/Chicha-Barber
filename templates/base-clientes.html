@@ -19,6 +19,11 @@
 </head>
 
 <body class="back client-site {% if user.is_authenticated and user.tema == 'light' %}theme-light{% else %}theme-dark{% endif %} d-flex flex-column min-vh-100">
+    {% if user.is_authenticated %}
+    <script>
+        localStorage.setItem("theme", "{{ user.tema|escapejs }}");
+    </script>
+    {% endif %}
     {% if not user.is_authenticated %}
     <script>
         var savedTheme = localStorage.getItem("theme");
