@@ -433,7 +433,7 @@
       {
         extend: "excelHtml5",
         text: '<i class="bi bi-file-earmark-excel me-1"></i>Excel',
-        className: "btn btn-sm btn-dark me-2 px-3 shadow-sm",
+        className: "btn btn-sm dt-btn-excel me-2 px-3 shadow-sm",
         title: function (config, table) { return getReportTitle(table); },
         filename: function (config, table) {
           return getReportTitle(table) + " - " + new Date().toLocaleDateString("es-ES").replace(/\//g, "-");
@@ -444,7 +444,7 @@
       {
         extend: "pdfHtml5",
         text: '<i class="bi bi-file-earmark-pdf me-1"></i>PDF',
-        className: "btn btn-sm btn-dark me-2 px-3 shadow-sm",
+        className: "btn btn-sm dt-btn-pdf me-2 px-3 shadow-sm",
         title: function (config, table) { return getReportTitle(table); },
         filename: function (config, table) {
           return getReportTitle(table) + " - " + new Date().toLocaleDateString("es-ES").replace(/\//g, "-");
@@ -455,7 +455,7 @@
       {
         extend: "print",
         text: '<i class="bi bi-printer me-1"></i>Imprimir',
-        className: "btn btn-sm btn-outline-dark px-3 shadow-sm",
+        className: "btn btn-sm dt-btn-print px-3 shadow-sm",
         title: function (config, table) { return getReportTitle(table); },
         messageTop: function () { return "Exportado el " + getExportDate(); },
         exportOptions: { columns: ":not(:last-child)" }

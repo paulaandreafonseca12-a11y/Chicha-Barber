@@ -4896,6 +4896,36 @@ body.theme-dark .admin-panel-shell main #tablaPromociones tbody .servicios-lista
   color: #ffffff !important;
 }
 
+/* Acciones CRUD compactas y cuadradas en las tablas administrativas. */
+.admin-panel-shell main table tbody td .btn[title*="Editar"],
+.admin-panel-shell main table tbody td .btn[title*="Eliminar"] {
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 !important;
+}
+
+.admin-panel-shell main table tbody td .btn[title*="Editar"] {
+  border-color: rgba(255, 193, 7, 0.55) !important;
+  color: #ffc107 !important;
+}
+
+.admin-panel-shell main table tbody td .btn[title*="Eliminar"] {
+  border-color: rgba(229, 47, 70, 0.55) !important;
+  color: #e52f46 !important;
+}
+
+.admin-panel-shell main table tbody td .btn[title*="Editar"]:hover {
+  background-color: rgba(255, 193, 7, 0.14) !important;
+}
+
+.admin-panel-shell main table tbody td .btn[title*="Eliminar"]:hover {
+  background-color: rgba(229, 47, 70, 0.14) !important;
+}
+
 .admin-panel-shell main .dt-buttons .dt-button.btn.dt-btn-excel:hover,
 .admin-panel-shell main .dt-buttons button.btn.dt-btn-excel:hover {
   background: #117247 !important;
@@ -8156,10 +8186,32 @@ body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuar
   .admin-panel-shell main .dt-container .dt-length {
     text-align: left !important;
   }
-
   .admin-panel-shell main .dt-container .dt-search input {
     width: 100%;
     margin-left: 0 !important;
     margin-top: 0.25rem;
   }
+}
+
+/* Mantiene cuadrados los controles de tablas y formularios administrativos. */
+.admin-panel-shell main .dt-length select,
+.admin-panel-shell main .dataTables_length select,
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) .form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) .form-select,
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) select,
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) textarea,
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) .btn,
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) button,
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) input[type="submit"],
+.admin-panel-shell main form:not(.d-inline):not(#chatForm) input[type="button"] {
+  border-radius: 0 !important;
+}
+
+body.client-site main form .form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.client-site main form .form-select,
+body.client-site main form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.client-site main form select,
+body.client-site main form textarea {
+  border-radius: 0 !important;
 }
