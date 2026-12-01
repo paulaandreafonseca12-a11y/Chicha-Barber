@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261201-form-fields-square">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261201-author-caption">
     <link rel="icon" href="{% static 'img/logo.png' %}" type="image/x-icon">
     <script src="{% static 'js/formato-cop.js' %}?v=20261125-cop-format"></script>
     <script>
@@ -19,6 +19,11 @@
 </head>
 
 <body class="back client-site {% if user.is_authenticated and user.tema == 'light' %}theme-light{% else %}theme-dark{% endif %} d-flex flex-column min-vh-100">
+    {% if user.is_authenticated %}
+    <script>
+        localStorage.setItem("theme", "{{ user.tema|escapejs }}");
+    </script>
+    {% endif %}
     {% if not user.is_authenticated %}
     <script>
         var savedTheme = localStorage.getItem("theme");

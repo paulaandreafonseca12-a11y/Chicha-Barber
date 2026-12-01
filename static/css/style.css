@@ -910,6 +910,39 @@ body.theme-light .dataTables_paginate .pagination .page-item.disabled .page-link
   opacity: 0.6;
 }
 
+/* Filtros uniformes de todas las tablas del panel en modo claro */
+body.theme-light .admin-panel-shell main [id^="filtros"] button,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn {
+  background: #fffefa !important;
+  color: #51452f !important;
+  border: 1px solid #aeb4bc !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .admin-panel-shell main [id^="filtros"] button.active,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn.active,
+body.theme-light .admin-panel-shell main [id^="filtros"] button.btn-outline-info,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn.btn-outline-info,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button.active,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn.active {
+  background: #fffaf0 !important;
+  color: #896729 !important;
+  border: 1px solid #b08d57 !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .admin-panel-shell main [id^="filtros"] button:hover,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn:hover,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button:hover,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn:hover {
+  background: #f7f4ed !important;
+  color: #51452f !important;
+  border-color: #967342 !important;
+}
+
 /* Botones Exportar DataTables */
 .dt-buttons .dt-button.dt-btn-excel,
 .dt-buttons button.dt-btn-excel {
@@ -3514,6 +3547,64 @@ body.admin-productos-theme .table thead th {
 body.admin-productos-theme .table tbody td {
   color: #f8fafc;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+.table-action-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  border: 1px solid #d5d9df !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Paleta clara global para módulos del panel administrativo */
+body.theme-light .admin-panel-shell main .bg-gradient-dark,
+body.theme-light .admin-panel-shell main .bg-gradient-header,
+body.theme-light .admin-panel-shell main .card.bg-dark,
+body.theme-light .admin-panel-shell main .modal-content.bg-dark {
+  background: linear-gradient(145deg, #fffefa 0%, #f3efe7 100%) !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .bg-black,
+body.theme-light .admin-panel-shell main .bg-dark {
+  background: #f5f1e8 !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .accordion,
+body.theme-light .admin-panel-shell main .accordion-item,
+body.theme-light .admin-panel-shell main .accordion-body,
+body.theme-light .admin-panel-shell main .list-group,
+body.theme-light .admin-panel-shell main .list-group-item,
+body.theme-light .admin-panel-shell main .dropdown-menu,
+body.theme-light .admin-panel-shell main .offcanvas,
+body.theme-light .admin-panel-shell main .offcanvas-header {
+  background: #fffefa !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .accordion-button,
+body.theme-light .admin-panel-shell main .dropdown-item,
+body.theme-light .admin-panel-shell main .list-group-item {
+  color: #30291f !important;
+}
+
+body.theme-light .admin-panel-shell main .alert,
+body.theme-light .admin-panel-shell main .alert-dark,
+body.theme-light .admin-panel-shell main .alert-secondary,
+body.theme-light .admin-panel-shell main .toast {
+  background: #fffefa !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
 }
 
 body.admin-productos-theme .form-control:not([type="checkbox"]):not([type="radio"]),
@@ -6645,6 +6736,47 @@ body.theme-light .admin-panel-shell main .admin-theme-table tbody td {
   border-color: #e5ded1 !important;
 }
 
+body.theme-light .admin-panel-shell main .theme-promociones-listado {
+  background: #fffefa !important;
+  border: 1px solid #d9d4ca !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(44, 36, 25, 0.08) !important;
+}
+
+body.theme-light .admin-panel-shell main .promociones-table-title {
+  color: #252b33 !important;
+  font-size: 1.15rem;
+}
+
+body.theme-light #filtrosEstadoPromociones .btn.active {
+  background: #fffaf0 !important;
+  color: #896729 !important;
+  border-color: #b08d57 !important;
+  box-shadow: none;
+}
+
+body.theme-light #filtrosEstadoPromociones .btn:not(.active) {
+  background: #fffefa !important;
+  color: #51452f !important;
+  border-color: #aeb4bc !important;
+}
+
+body.theme-light #tablaPromociones thead,
+body.theme-light #tablaPromociones thead tr,
+body.theme-light #tablaPromociones thead th {
+  background: #f0eee8 !important;
+  color: #51452f !important;
+  border-color: #ded8cc !important;
+}
+
+body.theme-light #tablaPromociones tbody tr {
+  background: #fffefa !important;
+}
+
+body.theme-light #tablaPromociones tbody tr:hover {
+  background: #f7f4ed !important;
+}
+
 body.theme-light .admin-panel-shell main .admin-theme-modal {
   background: linear-gradient(145deg, #fffefa 0%, #f3efe7 100%) !important;
   color: #30291f !important;
@@ -8191,27 +8323,4 @@ body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuar
     margin-left: 0 !important;
     margin-top: 0.25rem;
   }
-}
-
-/* Mantiene cuadrados los controles de tablas y formularios administrativos. */
-.admin-panel-shell main .dt-length select,
-.admin-panel-shell main .dataTables_length select,
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) .form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) .form-select,
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) select,
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) textarea,
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) .btn,
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) button,
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) input[type="submit"],
-.admin-panel-shell main form:not(.d-inline):not(#chatForm) input[type="button"] {
-  border-radius: 0 !important;
-}
-
-body.client-site main form .form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body.client-site main form .form-select,
-body.client-site main form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body.client-site main form select,
-body.client-site main form textarea {
-  border-radius: 0 !important;
 }

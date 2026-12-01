@@ -209,13 +209,13 @@
                         <td class="text-center">
                             <div class="d-flex justify-content-center gap-1">
                                 <a href="{% url 'editar_producto' producto.codigo_producto %}"
-                                   class="btn btn-sm btn-dark text-white border border-secondary rounded-pill px-2 py-1 shadow-sm"
+                                   class="btn btn-sm btn-light border shadow-sm table-action-btn"
                                    title="Editar">
                                     <i class="bi bi-pencil text-warning"></i>
                                 </a>
 
                                 <button type="button"
-                                   class="btn btn-sm btn-dark text-white border border-secondary rounded-pill px-2 py-1 shadow-sm"
+                                   class="btn btn-sm btn-light border shadow-sm table-action-btn"
                                    data-url="{% url 'eliminar_producto' producto.codigo_producto %}"
                                    data-nombre="{{ producto.nombre }}"
                                    data-titulo="Eliminar Producto"
