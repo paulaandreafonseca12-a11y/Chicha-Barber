@@ -8339,6 +8339,15 @@ body.theme-light .admin-panel-shell main table.dataTable thead th.dt-orderable-d
   opacity: 0.55 !important;
 }
 
+/* Preserve room for the native dropdown arrow in every panel table. */
+.admin-panel-shell main .dt-container .dt-length select,
+.admin-panel-shell main .dataTables_wrapper .dataTables_length select {
+  width: auto !important;
+  min-width: 5rem;
+  padding-right: 2.25rem !important;
+  background-position: right 0.75rem center !important;
+}
+
 body.theme-light .admin-panel-shell main table.dataTable thead th.dt-ordering-asc .dt-column-order::before,
 body.theme-light .admin-panel-shell main table.dataTable thead th.dt-ordering-desc .dt-column-order::after {
   opacity: 0.9 !important;
