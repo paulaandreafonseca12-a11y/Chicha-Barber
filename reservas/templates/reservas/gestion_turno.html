@@ -4,25 +4,13 @@
 {% block content %}
 <!-- Contenedor principal con espaciado lateral para separarlo del panel izquierdo -->
 <div class="container py-4 px-md-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-    <a href="{% url 'ver_agenda' %}" class="btn btn-sm bg-white border border-light-subtle shadow-sm fw-bold px-3 text-dark ms-auto">
-    <i class="bi bi-arrow-left me-2"></i>Volver a la Agenda
-    </a>
-    </div>
-
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm border-0" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        {% endfor %}
-    {% endif %}
-
     <!-- Contenedor Principal Adaptado a Tema Blanco -->
     <div class="card text-dark border border-secondary border-opacity-10 shadow-sm bg-white">
-        <div class="card-header py-3 bg-light reservas-gestion-turno__div-1">
-            <h5 class="mb-0 fw-bold text-primary"><i class="bi bi-clock-history me-2"></i>Gestión de Disponibilidad (Próximos 15 Días)</h5>
+        <div class="card-header py-3 bg-light d-flex justify-content-between align-items-center gap-3 flex-wrap reservas-gestion-turno__div-1">
+            <h5 class="mb-0 fw-bold text-warning"><i class="bi bi-clock-history me-2"></i>Gestión de Disponibilidad (Próximos 15 Días)</h5>
+            <a href="{% url 'ver_agenda' %}" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2 shadow-sm d-flex align-items-center gap-2 btn-crear-admin">
+                <i class="bi bi-arrow-left "></i>Volver a la Agenda
+            </a>
         </div>
         <div class="card-body p-4">
             <div class="table-responsive">
@@ -58,7 +46,7 @@
                                 {% endif %}
                             </td>
                             <td class="text-center">
-                                <span class="fs-5 fw-bold {% if dia.cantidad > 0 %}text-primary{% else %}text-muted opacity-50{% endif %}">
+                                <span class="fs-5 fw-bold {% if dia.cantidad > 0 %}text-warning{% else %}text-muted opacity-50{% endif %}">
                                     {{ dia.cantidad }}
                                 </span>
                             </td>
@@ -96,7 +84,7 @@
             <form id="formActivar" method="POST">
                 {% csrf_token %}
                 <div class="modal-header bg-light text-dark border-bottom reservas-gestion-turno__div-5">
-                    <h5 class="modal-title text-primary fw-bold">
+                    <h5 class="modal-title text-warning fw-bold">
                         <i class="bi bi-calendar-plus me-2"></i>Activar Agenda: <span id="fechaLegibleActivar" class="text-dark"></span>
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -124,7 +112,7 @@
 <!-- Sección de Almuerzo (adaptable a modo claro y oscuro) -->
     <div class="row p-2 rounded mb-3 mx-0 reservas-gestion-turno__almuerzo">
             <div class="col-12 px-1">
-            <label class="form-label fw-bold text-primary small text-uppercase mb-2">Excluir Hora de Almuerzo (Opcional)</label>
+            <label class="form-label fw-bold text-warning small text-uppercase mb-2">Excluir Hora de Almuerzo (Opcional)</label>
         </div>
         <div class="col-md-6 mb-2 px-1">
             <label class="small text-secondary">Inicio Almuerzo</label>
@@ -144,7 +132,7 @@
                             <option value="90">1 hora 30 min</option>
                         </select>
                     </div>
-                    <p class="text-muted small mb-0"><i class="bi bi-info-circle text-primary me-1"></i> El sistema generará turnos consecutivos basándose en esta configuración.</p>
+                    <p class="text-muted small mb-0"><i class="bi bi-info-circle text-warning me-1"></i> El sistema generará turnos consecutivos basándose en esta configuración.</p>
                 </div>
                 <div class="modal-footer border-0 bg-light-subtle">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>

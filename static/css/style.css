@@ -2534,6 +2534,13 @@ body.theme-light .notification-detail__button:focus-visible {
 .reservas-ver-agenda__thead-19 { border-bottom: 2px solid rgba(255,255,255,0.12); }
 .reservas-ver-agenda__tr-20 { border-bottom: 1px solid rgba(255,255,255,0.08); }
 .reservas-ver-agenda__i-21 { font-size: 3rem; }
+.reservas-ver-agenda__div-13 .nav-tabs .nav-link.active {
+  color: #ffc107 !important;
+  border-bottom-color: #ffc107 !important;
+}
+.reservas-ver-agenda__div-13 .nav-tabs .nav-link.active .bi-calendar-check {
+  color: #ffc107 !important;
+}
 
 .reservas-reservas__div-2 { max-width: 800px; }
 .reservas-reservas__div-3 { height: 5px; width: 100%; position: absolute; top: 0; left: 0; border-top-left-radius: 16px; border-top-right-radius: 16px; background: linear-gradient(90deg, var(--accent-azul), var(--accent-oscuro)); }
