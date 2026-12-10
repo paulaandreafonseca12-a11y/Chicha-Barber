@@ -8659,9 +8659,6 @@ body.theme-light .admin-panel-shell main table thead.thead-azul th {
 }
 
 body.theme-light .admin-panel-shell main table thead th {
-  padding-top: 1rem !important;
-  padding-bottom: 1rem !important;
-  font-size: 0.875rem;
   font-weight: 700 !important;
   text-transform: uppercase;
   vertical-align: middle;
@@ -8813,14 +8810,9 @@ body.theme-light .admin-panel-shell main table tbody td .badge.bg-secondary i {
 /* Botones iconográficos de acciones uniformes en las tablas del panel. */
 body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi),
 body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi) {
-  width: 46px;
-  min-width: 46px;
-  height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 !important;
-  margin: 0 2px;
   background: #fff !important;
   color: #51452f !important;
   border: 1px solid #d5d9df !important;
@@ -8853,7 +8845,6 @@ body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-trash-f
 
 body.theme-light .admin-panel-shell main table tbody td:has(a.btn:has(> i.bi)),
 body.theme-light .admin-panel-shell main table tbody td:has(button.btn:has(> i.bi)) {
-  min-width: 110px;
   white-space: nowrap;
 }
 
@@ -8885,20 +8876,34 @@ body.theme-light .admin-panel-shell main table tbody td:has(button.btn:has(> i.b
 }
 
 body.client-site.theme-light main .image-source-caption {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0.75rem auto 0 !important;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid rgba(137, 103, 41, 0.42);
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.96);
   color: #60491e !important;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.015em;
-  line-height: 1.4;
-  box-shadow: 0 3px 10px rgba(48, 41, 31, 0.14);
+}
+
+/* En modo claro solo cambia el color; la tipografía y las medidas siguen iguales. */
+body.theme-light form:not(#chatForm) .form-control,
+body.theme-light form:not(#chatForm) .form-select {
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  letter-spacing: normal !important;
+  line-height: 1.5 !important;
+}
+
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) .form-label,
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) label:not(.form-check-label) {
+  font-size: 0.78rem !important;
+  letter-spacing: 0.035em !important;
+  line-height: 1.5 !important;
+}
+
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) .form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) .form-select,
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) select,
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) textarea {
+  min-height: 44px;
+  padding: 0.68rem 0.85rem;
+}
+
+body.theme-light .admin-panel-shell main form:not(.d-inline):not(#chatForm) textarea {
+  min-height: 112px;
 }

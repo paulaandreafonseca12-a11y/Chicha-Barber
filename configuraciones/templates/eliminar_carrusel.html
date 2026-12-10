@@ -19,7 +19,7 @@
 
                     {% if carrusel.imagen %}
                     <div class="mb-3">
-                        <img src="{{ carrusel.imagen.url }}" alt="{{ carrusel.nombre }}" class="img-fluid rounded border border-secondary" style="max-height: 150px;">
+                        <img src="{{ carrusel.imagen.url }}" data-image-source-name="{{ carrusel.fuente_imagen }}" alt="{{ carrusel.nombre }}" class="img-fluid rounded border border-secondary" style="max-height: 150px;">
                     </div>
                     {% endif %}
                 </div>

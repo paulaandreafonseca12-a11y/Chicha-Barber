@@ -79,7 +79,14 @@ class ValidacionServicioMixin:
 class ServiciosForm(ValidacionServicioMixin, ModelForm):
     class Meta:
         model = Servicios
-        fields = ['nombre', 'precio', 'duracion', 'descripcion', 'imagen']
+        fields = [
+            'nombre',
+            'precio',
+            'duracion',
+            'descripcion',
+            'imagen',
+            'fuente_imagen',
+        ]
         widgets = {
             'nombre': forms.TextInput(attrs={
                 'class': 'form-control',
@@ -106,6 +113,10 @@ class ServiciosForm(ValidacionServicioMixin, ModelForm):
                 'rows': 3,
             }),
             'imagen': forms.FileInput(attrs={'class': 'form-control'}),
+            'fuente_imagen': forms.TextInput(attrs={
+                'class': 'form-control',
+                'maxlength': '150',
+            }),
         }
 
 
@@ -139,6 +150,10 @@ class ServiciosEditarForm(ValidacionServicioMixin, ModelForm):
             }),
             'imagen': forms.ClearableFileInput(attrs={
                 'class': 'form-control',
+            }),
+            'fuente_imagen': forms.TextInput(attrs={
+                'class': 'form-control',
+                'maxlength': '150',
             }),
             'estado': forms.CheckboxInput(attrs={
                 'class': 'form-check-input',

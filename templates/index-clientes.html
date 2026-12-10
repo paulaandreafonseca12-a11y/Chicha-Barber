@@ -73,7 +73,7 @@
         {% if carruseles %} 
           {% for carrusel in carruseles %}
           <div class="carousel-item {% if forloop.first %}active{% endif %} h-100">
-            <img src="{% if carrusel.imagen %}{{ carrusel.imagen.url }}{% else %}{% static 'img/Fondo.png' %}{% endif %}" class="d-block w-100 h-100 object-fit-cover" alt="{{ carrusel.texto|default:'Chicha Barber' }}" onerror="this.onerror=null; this.src='{% static 'img/Fondo.png' %}';" />
+            <img src="{% if carrusel.imagen %}{{ carrusel.imagen.url }}{% else %}{% static 'img/Fondo.png' %}{% endif %}" data-image-source-name="{{ carrusel.fuente_imagen }}" class="d-block w-100 h-100 object-fit-cover" alt="{{ carrusel.texto|default:'Chicha Barber' }}" onerror="this.onerror=null; this.src='{% static 'img/Fondo.png' %}';" />
           </div>
           {% endfor %} 
         {% else %}
@@ -92,8 +92,8 @@
         {% endif %}
       </div>
     </div>
-    <small class="image-source-caption text-white-50 text-center d-block mt-2">
-      Autor: Chicha Barber | Fuente propia
+    <small id="carouselBarberSourceCaption" class="image-source-caption text-white-50 text-center d-block mt-2">
+      Fuente: {% if carruseles %}{{ carruseles.0.fuente_imagen|default:"Chicha Barber - Fuente propia" }}{% else %}Chicha Barber - Fuente propia{% endif %}
     </small>
   </div>
 
@@ -129,7 +129,7 @@
               <!-- Imagen en Proporción 1:1 -->
               <div class="ratio ratio-1x1 overflow-hidden position-relative bg-dark">
                 {% if servicio.imagen %}
-                  <img src="{{ servicio.imagen.url }}" loading="lazy" class="w-100 h-100 object-fit-cover" alt="{{ servicio.nombre }}">
+                  <img src="{{ servicio.imagen.url }}" data-image-source-name="{{ servicio.fuente_imagen }}" loading="lazy" class="w-100 h-100 object-fit-cover" alt="{{ servicio.nombre }}">
                 {% else %}
                   <img src="{% static 'img/corte/corte_1.jpg' %}" loading="lazy" class="w-100 h-100 object-fit-cover" alt="{{ servicio.nombre }}" onerror="this.onerror=null; this.src='{% static 'img/Fondo.png' %}';">
                 {% endif %}

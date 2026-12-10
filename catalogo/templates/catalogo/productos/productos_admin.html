@@ -147,6 +147,7 @@
 
                                 {% if producto.imagen %}
                                     <img src="{{ producto.imagen.url }}"
+                                         data-image-source-name="{{ producto.fuente_imagen }}"
                                          class="rounded-3 me-3 border border-secondary border-opacity-25 shadow-sm"
                                          style="width:55px;height:55px;object-fit:cover;">
                                 {% else %}
@@ -160,6 +161,9 @@
                                     <h6 class="mb-1 fw-bold text-white">
                                         {{ producto.nombre }}
                                     </h6>
+                                    <small class="text-white-50">
+                                        Fuente: {{ producto.fuente_imagen|default:"Chicha Barber - Fuente propia" }}
+                                    </small>
 
                                 </div>
 

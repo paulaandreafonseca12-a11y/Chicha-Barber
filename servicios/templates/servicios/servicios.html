@@ -63,7 +63,7 @@
                     <!-- Imagen con proporción fija y recorte uniforme -->
                     <div class="servicio-card-image overflow-hidden position-relative bg-dark">
                         {% if servicio.imagen %}
-                            <img src="{{ servicio.imagen.url }}" loading="lazy" class="servicio-card-image__img" alt="{{ servicio.nombre }}">
+                            <img src="{{ servicio.imagen.url }}" data-image-source-name="{{ servicio.fuente_imagen }}" loading="lazy" class="servicio-card-image__img" alt="{{ servicio.nombre }}">
                         {% else %}
                             <img src="{% static 'img/corte/corte_1.jpg' %}" loading="lazy" class="servicio-card-image__img" alt="{{ servicio.nombre }}" onerror="this.onerror=null; this.src='{% static 'img/Fondo.png' %}';">
                         {% endif %}

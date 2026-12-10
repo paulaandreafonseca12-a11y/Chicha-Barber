@@ -207,6 +207,7 @@
                                 {% if existencias.codigo_producto.imagen %}
 
                                     <img src="{{ existencias.codigo_producto.imagen.url }}"
+                                         data-image-source-name="{{ existencias.codigo_producto.fuente_imagen }}"
                                          class="rounded me-3"
                                          style="width:55px;height:55px;object-fit:cover;">
 

@@ -24,6 +24,12 @@ class Servicios(models.Model):
         blank=True,
         verbose_name="Imagen del servicio",
     )
+    fuente_imagen = models.CharField(
+        max_length=150,
+        default="Chicha Barber - Fuente propia",
+        blank=True,
+        verbose_name="Fuente / autoría de la imagen",
+    )
     estado = models.BooleanField(default=True, verbose_name="Estado")
 
     class Meta:

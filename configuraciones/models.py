@@ -6,7 +6,6 @@ from PIL import Image
 
 from usuarios.models import Usuario, HistorialAccion
 
-
 # ============================================================
 # FUNCIONES PARA IMÁGENES
 # ============================================================
@@ -77,6 +76,13 @@ class Carrusel(models.Model):
         null=True,
         blank=True,
         verbose_name='Imagen del carrusel'
+    )
+
+    fuente_imagen = models.CharField(
+        max_length=150,
+        default='Chicha Barber - Fuente propia',
+        blank=True,
+        verbose_name='Fuente / autoría de la imagen'
     )
 
     texto = models.TextField(

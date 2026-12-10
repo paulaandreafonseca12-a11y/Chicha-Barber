@@ -198,6 +198,13 @@ class Producto(models.Model):
         verbose_name="Imagen"
     )
 
+    fuente_imagen = models.CharField(
+        max_length=150,
+        default="Chicha Barber - Fuente propia",
+        blank=True,
+        verbose_name="Fuente / autoría de la imagen",
+    )
+
     estado = models.BooleanField(
         default=True,
         verbose_name="Activo"
@@ -449,6 +456,13 @@ class Promocion(models.Model):
         null=True,
         blank=True,
         verbose_name="Imagen"
+    )
+
+    fuente_imagen = models.CharField(
+        max_length=150,
+        default="Chicha Barber - Fuente propia",
+        blank=True,
+        verbose_name="Fuente / autoría de la imagen",
     )
 
     estado = models.BooleanField(

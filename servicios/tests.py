@@ -3,15 +3,23 @@ import shutil
 import tempfile
 from decimal import Decimal
 from django.db import IntegrityError, transaction
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from django.utils import timezone
 from catalogo.models import Promocion
-from .forms import CalificacionForm, ServiciosForm
+from .forms import CalificacionForm, ServiciosEditarForm, ServiciosForm
 from .models import Servicios, Calificacion
 
 TEMP_MEDIA_ROOT = tempfile.mkdtemp()
+
+
+class ImageSourceFormTests(SimpleTestCase):
+    def test_service_forms_expose_image_source(self):
+        for form_class in (ServiciosForm, ServiciosEditarForm):
+            with self.subTest(form=form_class.__name__):
+                self.assertIn('fuente_imagen', form_class.base_fields)
+
 
 @override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT)
 class ChichaBarberModelsTestCase(TestCase):
