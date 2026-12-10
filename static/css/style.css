@@ -8882,3 +8882,66 @@ body.client-site.theme-light main .image-source-caption {
   line-height: 1.4;
   box-shadow: 0 3px 10px rgba(48, 41, 31, 0.14);
 }
+
+
+
+
+
+/* ===== Paginación DataTables dorada (todas las tablas) ===== */
+/* El :is() con un id le da la misma fuerza que las reglas con #tablaUsuarios_wrapper */
+
+/* Botón normal */
+html body :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item .page-link.page-link {
+  background: transparent !important;
+  background-image: none !important;
+  color: #f5a623 !important;
+  border: 1px solid rgba(245, 166, 35, 0.45) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  margin: 0 3px !important;
+  font-weight: 600;
+}
+
+/* Hover */
+html body :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item:not(.disabled) .page-link.page-link:hover {
+  background: #f5a623 !important;
+  border-color: #f5a623 !important;
+  color: #111 !important;
+}
+
+/* Página actual */
+html body :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item.active .page-link.page-link {
+  background: #f5a623 !important;
+  background-image: none !important;
+  border-color: #f5a623 !important;
+  color: #111 !important;
+}
+
+/* Deshabilitados (Primero/Anterior en la pág. 1, o tabla vacía) */
+html body :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item.disabled .page-link.page-link {
+  background: transparent !important;
+  color: rgba(245, 166, 35, 0.35) !important;
+  border-color: rgba(245, 166, 35, 0.18) !important;
+  opacity: 1 !important;
+}
+
+/* Modo claro: dorado más oscuro para que se lea sobre el fondo marfil */
+html body.theme-light :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item .page-link.page-link {
+  background: #fffaf0 !important;
+  color: #a9741a !important;
+  border-color: rgba(169, 116, 26, 0.45) !important;
+}
+
+html body.theme-light :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item.active .page-link.page-link,
+html body.theme-light :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item:not(.disabled) .page-link.page-link:hover {
+  background: #f5a623 !important;
+  border-color: #f5a623 !important;
+  color: #111 !important;
+}
+
+html body.theme-light :is(#cb-paginacion, .dt-container, .dataTables_wrapper) .pagination.pagination .page-item.page-item.disabled .page-link.page-link {
+  background: #f7f3eb !important;
+  color: rgba(169, 116, 26, 0.4) !important;
+  border-color: rgba(169, 116, 26, 0.18) !important;
+}
