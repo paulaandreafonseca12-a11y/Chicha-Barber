@@ -32,11 +32,41 @@
 
         <div class="card-body">
 
+            <!-- Barra superior con botones de filtro Bootstrap -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h6 class="mb-0 fw-bold">
+                    <i class="bi bi-truck me-1 text-warning"></i> Proveedores Registrados
+                </h6>
+
+                <div id="filtrosProveedores" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar proveedores">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-info fw-semibold rounded-3 px-3 py-1 active"
+                            data-filtro="todos">
+                        Todos
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="con-correo">
+                        Con correo
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="con-telefono">
+                        Con teléfono
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="incompletos">
+                        Datos incompletos
+                    </button>
+                </div>
+            </div>
+
 
             <div class="table-responsive">
 
 
-                <table class="table table-hover align-middle" data-admin-datatable data-admin-table-actions>
+                <table id="tablaProveedores" class="table table-hover align-middle" data-admin-datatable data-admin-table-actions>
 
 
                     <thead class="thead-azul">
@@ -88,7 +118,9 @@
                     {% for proveedor in proveedores %}
 
 
-                    <tr>
+                    <tr data-con-correo="{% if proveedor.correo %}1{% else %}0{% endif %}"
+                        data-con-telefono="{% if proveedor.telefono %}1{% else %}0{% endif %}"
+                        data-incompleto="{% if not proveedor.telefono or not proveedor.correo or not proveedor.direccion %}1{% else %}0{% endif %}">
 
 
                         <td class="fw-bold admin-table-code">
@@ -220,4 +252,54 @@
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="{% static 'js/datatables.js' %}"></script>
 <script src="{% static 'js/tconf/tconf-tablasAdmin.js' %}"></script>
+<script>
+    $(function () {
+        let filtroProveedorActual = 'todos';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosProveedores button')
+                .removeClass('active btn-outline-info text-info')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-info');
+        }
+
+        function cumpleFiltroProveedor($row, filtro) {
+            if (filtro === 'todos') return true;
+            if (filtro === 'con-correo') return $row.attr('data-con-correo') === '1';
+            if (filtro === 'con-telefono') return $row.attr('data-con-telefono') === '1';
+            if (filtro === 'incompletos') return $row.attr('data-incompleto') === '1';
+            return true;
+        }
+
+        const $tablaEl = $('#tablaProveedores');
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable($tablaEl)) {
+            const tabla = $tablaEl.DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaProveedores') {
+                    return true;
+                }
+                const rowNode = tabla.row(dataIndex).node();
+                return cumpleFiltroProveedor($(rowNode), filtroProveedorActual);
+            });
+
+            $('#filtrosProveedores button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroProveedorActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosProveedores button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaProveedores tbody tr[data-con-correo]').each(function () {
+                    $(this).toggle(cumpleFiltroProveedor($(this), filtro));
+                });
+            });
+        }
+    });
+</script>
 {% endblock scripts %}

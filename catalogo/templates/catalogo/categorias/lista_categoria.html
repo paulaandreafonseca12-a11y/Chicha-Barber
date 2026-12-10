@@ -16,8 +16,33 @@
     <!-- TABLA -->
     <div class="card shadow border-0">
         <div class="card-body">
+            <!-- Barra superior con botones de filtro Bootstrap -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h6 class="mb-0 fw-bold">
+                    <i class="bi bi-tags me-1 text-warning"></i> Categorías Registradas
+                </h6>
+
+                <div id="filtrosCategorias" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar categorías">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-info fw-semibold rounded-3 px-3 py-1 active"
+                            data-filtro="todas">
+                        Todas
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="con-descripcion">
+                        Con descripción
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="sin-descripcion">
+                        Sin descripción
+                    </button>
+                </div>
+            </div>
+
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0" data-admin-datatable data-admin-table-actions>
+                <table id="tablaCategorias" class="table table-hover align-middle mb-0" data-admin-datatable data-admin-table-actions>
 
                     <thead class="thead-azul">
                         <tr>
@@ -30,7 +55,7 @@
 
                     <tbody>
                     {% for categoria in categorias %}
-                        <tr>
+                        <tr data-filtro-desc="{% if categoria.descripcion %}con-descripcion{% else %}sin-descripcion{% endif %}">
                             <td class="fw-bold admin-table-code">
                                 {{ categoria.codigo }}
                             </td>
@@ -100,4 +125,52 @@
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="{% static 'js/datatables.js' %}"></script>
 <script src="{% static 'js/tconf/tconf-tablasAdmin.js' %}"></script>
+<script>
+    $(function () {
+        let filtroCategoriaActual = 'todas';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosCategorias button')
+                .removeClass('active btn-outline-info text-info')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-info');
+        }
+
+        const $tablaEl = $('#tablaCategorias');
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable($tablaEl)) {
+            const tabla = $tablaEl.DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaCategorias') {
+                    return true;
+                }
+                if (filtroCategoriaActual === 'todas') {
+                    return true;
+                }
+
+                const rowNode = tabla.row(dataIndex).node();
+                const tipoFila = $(rowNode).attr('data-filtro-desc');
+                return tipoFila === filtroCategoriaActual;
+            });
+
+            $('#filtrosCategorias button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroCategoriaActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosCategorias button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaCategorias tbody tr[data-filtro-desc]').each(function () {
+                    const tipo = $(this).attr('data-filtro-desc');
+                    $(this).toggle(filtro === 'todas' || tipo === filtro);
+                });
+            });
+        }
+    });
+</script>
 {% endblock scripts %}

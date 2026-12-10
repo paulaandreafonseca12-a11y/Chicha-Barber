@@ -51,7 +51,7 @@
                         </div>
 
                         <span class="text-dark opacity-75 small text-uppercase fw-bold">
-                            Total Compras
+                            Total de compras
                         </span>
 
                     </div>
@@ -167,6 +167,31 @@
 
         <div class="card-body">
 
+            <!-- Barra superior con botones de filtro Bootstrap -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h6 class="mb-0 fw-bold">
+                    <i class="bi bi-cart-check me-1 text-warning"></i> Historial de Compras
+                </h6>
+
+                <div id="filtrosAdquisiciones" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar adquisiciones">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-info fw-semibold rounded-3 px-3 py-1 active"
+                            data-filtro="todas">
+                        Todas
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="con-proveedor">
+                        Con proveedor
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="sin-proveedor">
+                        Sin proveedor
+                    </button>
+                </div>
+            </div>
+
             <div class="table-responsive">
 
                 <table id="tablaAdquisiciones"
@@ -247,7 +272,7 @@
 
                     {% for adquisicion in adquisiciones %}
 
-                    <tr>
+                    <tr data-filtro-proveedor="{% if adquisicion.codigo_proveedor %}con-proveedor{% else %}sin-proveedor{% endif %}">
 
                         <!-- =================================================
                              CÓDIGO
@@ -475,7 +500,7 @@
 
                                 <i class="bi bi-plus-circle me-1"></i>
 
-                                Registrar Compras
+                                Registrar compra
 
                             </a>
 
@@ -514,5 +539,53 @@
 <script src="{% static 'js/datatables.js' %}"></script>
 
 <script src="{% static 'js/tconf/tconf-tablaAdquisiciones.js' %}"></script>
+<script>
+    $(function () {
+        let filtroAdquisicionActual = 'todas';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosAdquisiciones button')
+                .removeClass('active btn-outline-info text-info')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-info');
+        }
+
+        const $tablaEl = $('#tablaAdquisiciones');
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable($tablaEl)) {
+            const tabla = $tablaEl.DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaAdquisiciones') {
+                    return true;
+                }
+                if (filtroAdquisicionActual === 'todas') {
+                    return true;
+                }
+
+                const rowNode = tabla.row(dataIndex).node();
+                const tipoFila = $(rowNode).attr('data-filtro-proveedor');
+                return tipoFila === filtroAdquisicionActual;
+            });
+
+            $('#filtrosAdquisiciones button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroAdquisicionActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosAdquisiciones button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaAdquisiciones tbody tr[data-filtro-proveedor]').each(function () {
+                    const tipo = $(this).attr('data-filtro-proveedor');
+                    $(this).toggle(filtro === 'todas' || tipo === filtro);
+                });
+            });
+        }
+    });
+</script>
 
 {% endblock scripts %}

@@ -8,13 +8,20 @@
     <title>Chicha Barber Studio</title>
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261125-admin-sticky">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261203-datatables-select-spacing">
+    <link rel="stylesheet" href="{% static 'css/datatables.css' %}">
     <link rel="icon" href="{% static 'img/logo.png' %}" type="image/x-icon">
     <script src="{% static 'js/formato-cop.js' %}?v=20261125-cop-format"></script>
     <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" data-position="bottom-right" data-offset="20,90" async></script>
 </head>
 
 <body id="main-body" class="back {% if user.is_authenticated and user.tema == 'light' %}theme-light{% else %}theme-dark{% endif %} {% if request.resolver_match.url_name in 'lista_categorias,crear_categoria,editar_categoria,eliminar_categoria,lista_marcas,crear_marca,editar_marca,eliminar_marca,lista_proveedores,crear_proveedor,editar_proveedor,eliminar_proveedor,crear_promocion,editar-promocion,eliminar-promocion,lista_adquisiciones,registrar_adquisicion,editar_adquisicion,eliminar_adquisicion,lista_compras,crear_compra,editar_compra,eliminar_compra,historial_ventas,registrar_venta,detalle_venta,eliminar_venta,lista_bitacora,editar_bitacora,lista_existencias,editar_existencias,lista_movimientos_existencias,registrar_movimiento_existencias,eliminar_movimiento_existencias' %}admin-productos-theme{% endif %}">
+    {% if user.is_authenticated %}
+    <script>
+        localStorage.setItem("theme", "{{ user.tema|escapejs }}");
+        localStorage.setItem("admin-theme", "{{ user.tema|escapejs }}");
+    </script>
+    {% endif %}
     <div class="admin-panel-shell d-flex min-vh-100 position-relative">
         <!-- Backdrop para el menú móvil -->
         <div class="aside-backdrop" id="asideBackdrop"></div>
@@ -88,6 +95,12 @@
                 </div>
                 <p class="text-muted small mt-2">Conectando con ChichaBot...</p>
             </div>
+        </div>
+
+        <div class="chat-suggestions px-3 pb-2" aria-label="Preguntas frecuentes">
+            <button type="button" class="chat-suggestion" onclick="enviarPreguntaRapida('¿Cómo activo una agenda?')">Activar agenda</button>
+            <button type="button" class="chat-suggestion" onclick="enviarPreguntaRapida('¿Cómo registro una compra?')">Registrar compra</button>
+            <button type="button" class="chat-suggestion" onclick="enviarPreguntaRapida('¿Cómo genero un respaldo?')">Respaldos</button>
         </div>
 
         <!-- Formulario -->
@@ -186,8 +199,11 @@
         </div>
     </div>
 
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="{% static 'js/datatables.js' %}"></script>
     {% block scripts %}{% endblock scripts %}
-    <script src="{% static 'js/datatables-export-theme.js' %}"></script>
+    <script src="{% static 'js/tconf/tconf-tablasAdmin.js' %}?v=20261130-dt-all"></script>
+    <script src="{% static 'js/datatables-export-theme.js' %}?v=20261130-dt-all"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
     <script src="{% static 'js/sweetalert2.all.min.js' %}"></script>
@@ -198,8 +214,34 @@
     <!-- ========================= -->
     <script>
         function formatearMensaje(texto) {
+            texto = String(texto).replace(/[&<>"']/g, function(caracter) {
+                return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"}[caracter];
+            });
             return texto.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                         .replace(/\n/g, '<br>');
+        }
+
+        function enviarPreguntaRapida(pregunta) {
+            const input = document.getElementById("pregunta");
+            const form = document.getElementById("chatForm");
+            if (!input || !form) return;
+            input.value = pregunta;
+            form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        }
+
+        function mostrarErrorChat(mensaje) {
+            const chatMessagesEl = document.getElementById("chatMessages");
+            chatMessagesEl.innerHTML += `
+                <div class="msg-ia align-self-start mb-3">
+                    <div class="d-flex align-items-start gap-2">
+                        <div class="msg-ia-avatar flex-shrink-0">
+                            <i class="bi bi-robot-fill"></i>
+                        </div>
+                        <div class="msg-ia-text">${formatearMensaje(mensaje)}</div>
+                    </div>
+                </div>
+            `;
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
         }
 
         function cerrarChat() {
@@ -208,7 +250,7 @@
         }
 
         function abrirChat() {
-            document.getElementById("chatWidget").style.display = "block";
+            document.getElementById("chatWidget").style.display = "flex";
             document.getElementById("openChatBtn").style.display = "none";
             cargarMensajes();
         }
@@ -316,7 +358,12 @@
                         method: "POST",
                         body: formData
                     })
-                    .then(response => response.json())
+                    .then(response => response.json().then(data => {
+                        if (!response.ok) {
+                            throw new Error(data.error || "No se pudo procesar el mensaje.");
+                        }
+                        return data;
+                    }))
                     .then(data => {
                         const typingEl = document.getElementById("typingIndicator");
                         if (typingEl) typingEl.remove();
@@ -339,6 +386,7 @@
                         const typingEl = document.getElementById("typingIndicator");
                         if (typingEl) typingEl.remove();
                         console.error(error);
+                        mostrarErrorChat("No pude obtener una respuesta. Intenta de nuevo; si el problema continúa, comunícate con soporte.");
                     });
                 });
             }

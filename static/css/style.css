@@ -910,6 +910,39 @@ body.theme-light .dataTables_paginate .pagination .page-item.disabled .page-link
   opacity: 0.6;
 }
 
+/* Filtros uniformes de todas las tablas del panel en modo claro */
+body.theme-light .admin-panel-shell main [id^="filtros"] button,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn {
+  background: #fffefa !important;
+  color: #51452f !important;
+  border: 1px solid #aeb4bc !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .admin-panel-shell main [id^="filtros"] button.active,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn.active,
+body.theme-light .admin-panel-shell main [id^="filtros"] button.btn-outline-info,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn.btn-outline-info,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button.active,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn.active {
+  background: #fffaf0 !important;
+  color: #896729 !important;
+  border: 1px solid #b08d57 !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .admin-panel-shell main [id^="filtros"] button:hover,
+body.theme-light .admin-panel-shell main [id^="filtros"] .btn:hover,
+body.theme-light .admin-panel-shell main [id*="Filtro"] button:hover,
+body.theme-light .admin-panel-shell main [id*="Filtro"] .btn:hover {
+  background: #f7f4ed !important;
+  color: #51452f !important;
+  border-color: #967342 !important;
+}
+
 /* Botones Exportar DataTables */
 .dt-buttons .dt-button.dt-btn-excel,
 .dt-buttons button.dt-btn-excel {
@@ -1255,7 +1288,7 @@ body.theme-light .form-control {
   color: #0f172a !important;
   border-radius: 10px !important;
 }
-body.theme-light .form-control::placeholder { color: #94a3b8 !important; }
+body.theme-light .form-control::placeholder { color: #64748b !important; }
 body.theme-light .form-control:focus {
   background: #ffffff !important;
   color: #0f172a !important;
@@ -1512,6 +1545,8 @@ body.theme-light .flatpickr-time .numInputWrapper span.arrowDown:after {
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(34, 174, 209, 0.1) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     animation: chatSlideIn 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
 }
 
 @media (max-width: 575.98px) {
@@ -1527,6 +1562,17 @@ body.theme-light .flatpickr-time .numInputWrapper span.arrowDown:after {
         min-height: 0;
         flex: 1 1 auto;
     }
+}
+
+.chat-widget .chat-header,
+.chat-widget .chat-suggestions,
+.chat-widget .chat-footer {
+    flex-shrink: 0;
+}
+
+.chat-widget .chat-body {
+    flex: 1 1 auto;
+    min-height: 180px;
 }
 
 @keyframes chatSlideIn {
@@ -1711,6 +1757,49 @@ body.theme-light .flatpickr-time .numInputWrapper span.arrowDown:after {
     border-top: 1px solid rgba(34, 174, 209, 0.15) !important;
 }
 
+.chat-suggestions {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    background: #161b22;
+}
+
+@media (max-width: 575.98px) {
+    .chat-widget .chat-footer {
+        padding: 10px 12px !important;
+    }
+
+    .chat-widget .chat-suggestions {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .chat-widget .chat-input {
+        min-width: 0;
+    }
+
+    .chat-widget .chat-send-btn {
+        margin-left: 6px;
+        padding: 10px 12px !important;
+    }
+}
+
+.chat-suggestion {
+    border: 1px solid rgba(34, 174, 209, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: #22aed1;
+    font-size: 0.72rem;
+    padding: 5px 9px;
+    white-space: nowrap;
+}
+
+.chat-suggestion:hover,
+.chat-suggestion:focus-visible {
+    background: rgba(34, 174, 209, 0.12);
+    border-color: #22aed1;
+}
+
 .chat-input {
     background: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(34, 174, 209, 0.2) !important;
@@ -1788,6 +1877,10 @@ body.theme-light .flatpickr-time .numInputWrapper span.arrowDown:after {
     display: none !important;
 }
 
+.chat-widget.minimized .chat-suggestions {
+    display: none !important;
+}
+
 /* Light mode para el chat */
 body.theme-light .chat-fab {
     background: linear-gradient(135deg, #fffaf0 0%, #e8d5ad 100%) !important;
@@ -1845,6 +1938,11 @@ body.theme-light .chat-footer {
     border-top-color: rgba(43, 80, 170, 0.1) !important;
 }
 
+body.theme-light .chat-suggestions {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(43, 80, 170, 0.06);
+}
+
 body.theme-light .chat-input {
     background: #f0f2f5 !important;
     border-color: rgba(43, 80, 170, 0.15) !important;
@@ -1852,7 +1950,7 @@ body.theme-light .chat-input {
 }
 
 body.theme-light .chat-input::placeholder {
-    color: #999 !important;
+    color: #64748b !important;
 }
 
 body.theme-light .chat-input:focus {
@@ -2183,6 +2281,191 @@ body.theme-light .private-perfil__div-1 {
 .private-detalle-notificacion__div-2 { width:56px;height:56px; }
 .private-detalle-notificacion__div-3 { width:56px;height:56px; }
 .private-detalle-notificacion__h6-4 { letter-spacing:0.5px; }
+
+.notification-detail {
+  --notification-detail-accent: #d4af37;
+  --notification-detail-border: rgba(148, 163, 184, 0.2);
+}
+.notification-detail__back {
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease;
+}
+.notification-detail__back:hover,
+.notification-detail__back:focus-visible {
+  color: #d4af37;
+}
+.notification-detail__card {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: linear-gradient(145deg, #1e2227 0%, #14171a 100%);
+  color: #f1f5f9;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34) !important;
+}
+.notification-detail__header {
+  background: linear-gradient(90deg, rgba(255, 193, 7, 0.08), rgba(20, 23, 26, 0.96));
+  color: #f8fafc;
+}
+.notification-detail__header h1 {
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+.notification-detail__icon {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  color: #ffc107;
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.notification-detail__badge {
+  color: #171717;
+  background: #ffc107;
+  font-weight: 600;
+}
+.notification-detail__body {
+  background: transparent;
+}
+.notification-detail__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--notification-detail-border);
+  border-left: 3px solid var(--notification-detail-accent);
+  border-radius: 0.85rem;
+  background: rgba(212, 175, 55, 0.09);
+}
+.notification-detail__message p {
+  color: inherit;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.notification-detail__message-icon {
+  margin-top: 0.25rem;
+  color: var(--notification-detail-accent);
+}
+.notification-detail__date {
+  margin-left: 0.2rem;
+}
+.notification-detail__divider {
+  border-color: var(--notification-detail-border);
+  opacity: 1;
+}
+.notification-detail__list .list-group-item {
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-color: var(--notification-detail-border);
+  background: transparent;
+  color: inherit;
+}
+.notification-detail__list .text-muted {
+  flex: 0 0 auto;
+}
+.notification-detail__list .fw-semibold {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.notification-detail__empty {
+  padding: 1rem 1.15rem;
+  border: 1px dashed var(--notification-detail-border);
+  border-radius: 0.75rem;
+  background: rgba(148, 163, 184, 0.06);
+  line-height: 1.6;
+}
+.notification-detail__actions .btn {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  font-weight: 600;
+}
+.notification-detail__button {
+  border: 1px solid #ffc107;
+  background: #ffc107;
+  color: #171717;
+  box-shadow: 0 5px 16px rgba(212, 175, 55, 0.24);
+}
+.notification-detail__button:hover,
+.notification-detail__button:focus-visible {
+  border-color: #e0a800;
+  background: #e0a800;
+  color: #171717;
+  box-shadow: 0 7px 20px rgba(212, 175, 55, 0.34);
+}
+
+body.theme-light .notification-detail__card {
+  background: linear-gradient(145deg, #fffefa 0%, #f3efe7 100%) !important;
+  color: #30291f;
+  border-color: #ded5c5 !important;
+  box-shadow: 0 14px 34px rgba(44, 36, 25, 0.12) !important;
+}
+body.theme-light .notification-detail__header {
+  background: linear-gradient(105deg, #f4efe3 0%, #dedbd3 60%, #c9c5bd 100%);
+  color: #30291f;
+  border-bottom: 1px solid rgba(121, 89, 35, 0.18);
+}
+body.theme-light .notification-detail__header h1 {
+  color: #30291f;
+}
+body.theme-light .notification-detail__icon {
+  color: #896729;
+  background: rgba(169, 135, 79, 0.12);
+  border-color: rgba(121, 89, 35, 0.22);
+}
+body.theme-light .notification-detail__badge {
+  color: #30291f;
+  background: #e2c783;
+}
+body.theme-light .notification-detail__message {
+  background: #fffaf0;
+  border-color: #f0e2b9;
+  border-left-color: #a9874f;
+}
+body.theme-light .notification-detail__message-icon {
+  color: #8a6f23;
+}
+body.theme-light .notification-detail__divider,
+body.theme-light .notification-detail__list .list-group-item {
+  border-color: #e2e8f0;
+}
+body.theme-light .notification-detail__empty {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+body.theme-light .notification-detail__back {
+  color: #e2e8f0;
+}
+body.theme-light .notification-detail__back:hover,
+body.theme-light .notification-detail__back:focus-visible {
+  color: #f3d87a;
+}
+body.theme-light .notification-detail__button {
+  border-color: #a9874f;
+  background: linear-gradient(135deg, #c4a66a 0%, #a9874f 100%);
+  color: #30291f;
+}
+body.theme-light .notification-detail__button:hover,
+body.theme-light .notification-detail__button:focus-visible {
+  border-color: #b39255;
+  background: linear-gradient(135deg, #d2b77f 0%, #b39255 100%);
+  color: #30291f;
+}
+
+@media (max-width: 575.98px) {
+  .notification-detail {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+  .notification-detail__header,
+  .notification-detail__body {
+    padding: 1.25rem !important;
+  }
+  .notification-detail__list .list-group-item {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .notification-detail__list .fw-semibold {
+    text-align: left;
+  }
+}
 .partials-header__li-2 { background: rgba(255,255,255,0.03); }
 .partials-header__span-3 { font-size:0.65rem; letter-spacing:0.5px; }
 .partials-header__a-4 { color:#126782 !important; }
@@ -2251,6 +2534,13 @@ body.theme-light .private-perfil__div-1 {
 .reservas-ver-agenda__thead-19 { border-bottom: 2px solid rgba(255,255,255,0.12); }
 .reservas-ver-agenda__tr-20 { border-bottom: 1px solid rgba(255,255,255,0.08); }
 .reservas-ver-agenda__i-21 { font-size: 3rem; }
+.reservas-ver-agenda__div-13 .nav-tabs .nav-link.active {
+  color: #ffc107 !important;
+  border-bottom-color: #ffc107 !important;
+}
+.reservas-ver-agenda__div-13 .nav-tabs .nav-link.active .bi-calendar-check {
+  color: #ffc107 !important;
+}
 
 .reservas-reservas__div-2 { max-width: 800px; }
 .reservas-reservas__div-3 { height: 5px; width: 100%; position: absolute; top: 0; left: 0; border-top-left-radius: 16px; border-top-right-radius: 16px; background: linear-gradient(90deg, var(--accent-azul), var(--accent-oscuro)); }
@@ -3264,6 +3554,64 @@ body.admin-productos-theme .table thead th {
 body.admin-productos-theme .table tbody td {
   color: #f8fafc;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+.table-action-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  border: 1px solid #d5d9df !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Paleta clara global para módulos del panel administrativo */
+body.theme-light .admin-panel-shell main .bg-gradient-dark,
+body.theme-light .admin-panel-shell main .bg-gradient-header,
+body.theme-light .admin-panel-shell main .card.bg-dark,
+body.theme-light .admin-panel-shell main .modal-content.bg-dark {
+  background: linear-gradient(145deg, #fffefa 0%, #f3efe7 100%) !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .bg-black,
+body.theme-light .admin-panel-shell main .bg-dark {
+  background: #f5f1e8 !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .accordion,
+body.theme-light .admin-panel-shell main .accordion-item,
+body.theme-light .admin-panel-shell main .accordion-body,
+body.theme-light .admin-panel-shell main .list-group,
+body.theme-light .admin-panel-shell main .list-group-item,
+body.theme-light .admin-panel-shell main .dropdown-menu,
+body.theme-light .admin-panel-shell main .offcanvas,
+body.theme-light .admin-panel-shell main .offcanvas-header {
+  background: #fffefa !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
+}
+
+body.theme-light .admin-panel-shell main .accordion-button,
+body.theme-light .admin-panel-shell main .dropdown-item,
+body.theme-light .admin-panel-shell main .list-group-item {
+  color: #30291f !important;
+}
+
+body.theme-light .admin-panel-shell main .alert,
+body.theme-light .admin-panel-shell main .alert-dark,
+body.theme-light .admin-panel-shell main .alert-secondary,
+body.theme-light .admin-panel-shell main .toast {
+  background: #fffefa !important;
+  color: #30291f !important;
+  border-color: #ded5c5 !important;
 }
 
 body.admin-productos-theme .form-control:not([type="checkbox"]):not([type="radio"]),
@@ -6282,6 +6630,33 @@ body.theme-light .perfil-panel :is(a, .list-group-item i, .pwd-toggle-btn) { col
 input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear { display: none; }
 /* Paneles de servicios, promociones y calificaciones, solo en admin. */
+.servicio-card-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #17191d;
+}
+
+.servicio-card-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.servicio-calificacion-image {
+  aspect-ratio: 4 / 3;
+}
+
+.servicio-admin-thumb {
+  display: block;
+  flex: 0 0 55px;
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  object-position: center;
+}
+
 body.theme-dark .admin-panel-shell main .theme-servicios-listado,
 body.theme-dark .admin-panel-shell main .theme-calificaciones-listado,
 body.theme-dark .admin-panel-shell main .theme-promociones-listado {
@@ -6336,6 +6711,47 @@ body.theme-light .admin-panel-shell main .admin-theme-table tbody td {
   background-color: transparent !important;
   color: #3d372d !important;
   border-color: #e5ded1 !important;
+}
+
+body.theme-light .admin-panel-shell main .theme-promociones-listado {
+  background: #fffefa !important;
+  border: 1px solid #d9d4ca !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(44, 36, 25, 0.08) !important;
+}
+
+body.theme-light .admin-panel-shell main .promociones-table-title {
+  color: #252b33 !important;
+  font-size: 1.15rem;
+}
+
+body.theme-light #filtrosEstadoPromociones .btn.active {
+  background: #fffaf0 !important;
+  color: #896729 !important;
+  border-color: #b08d57 !important;
+  box-shadow: none;
+}
+
+body.theme-light #filtrosEstadoPromociones .btn:not(.active) {
+  background: #fffefa !important;
+  color: #51452f !important;
+  border-color: #aeb4bc !important;
+}
+
+body.theme-light #tablaPromociones thead,
+body.theme-light #tablaPromociones thead tr,
+body.theme-light #tablaPromociones thead th {
+  background: #f0eee8 !important;
+  color: #51452f !important;
+  border-color: #ded8cc !important;
+}
+
+body.theme-light #tablaPromociones tbody tr {
+  background: #fffefa !important;
+}
+
+body.theme-light #tablaPromociones tbody tr:hover {
+  background: #f7f4ed !important;
 }
 
 body.theme-light .admin-panel-shell main .admin-theme-modal {
@@ -8165,4 +8581,304 @@ body.theme-light .success-icon {
   border-color: #a9874f !important;
   color: #795923 !important;
   box-shadow: 0 0 20px rgba(169, 135, 79, 0.3);
+}
+body.client-site.theme-light main .card .text-warning:not(.btn):not(.badge),
+body.client-site.theme-light main #no-results .text-warning {
+  color: #795923 !important;
+}
+
+body.client-site.theme-light main .card .text-white-50,
+body.client-site.theme-light main .image-source-caption {
+  color: #475569 !important;
+}
+
+body.client-site.theme-light main #no-results .text-light {
+  color: #334155 !important;
+}
+
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-length label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-search label,
+body.theme-light:not(.admin-productos-theme) .admin-panel-shell main #tablaUsuarios_wrapper .dt-info {
+  color: #334155 !important;
+}
+
+@media (max-width: 575.98px) {
+  .admin-panel-shell main .dt-container .dt-search,
+  .admin-panel-shell main .dt-container .dt-length {
+    text-align: left !important;
+  }
+
+  .admin-panel-shell main .dt-container .dt-search input {
+    width: 100%;
+    margin-left: 0 !important;
+    margin-top: 0.25rem;
+  }
+}
+
+/* Cabeceras de tablas del panel: estilo marfil compartido en modo claro. */
+body.theme-light .admin-panel-shell main table thead,
+body.theme-light .admin-panel-shell main table thead tr,
+body.theme-light .admin-panel-shell main table thead th,
+body.theme-light .admin-panel-shell main table thead td,
+body.theme-light .admin-panel-shell main table thead.thead-azul,
+body.theme-light .admin-panel-shell main table thead.thead-azul tr,
+body.theme-light .admin-panel-shell main table thead.thead-azul th {
+  background: #e9e2d6 !important;
+  background-color: #e9e2d6 !important;
+  color: #51452f !important;
+  border-color: #ded8cc !important;
+}
+
+body.theme-light .admin-panel-shell main table thead th {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+  font-size: 0.875rem;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable {
+  --dt-column-ordering: 169, 157, 140;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable thead .dt-column-order::before,
+body.theme-light .admin-panel-shell main table.dataTable thead .dt-column-order::after {
+  color: #a99f8d !important;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-orderable-asc .dt-column-order::before,
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-orderable-desc .dt-column-order::after {
+  opacity: 0.55 !important;
+}
+
+/* Preserve room for the native dropdown arrow in every panel table. */
+.admin-panel-shell main .dt-container .dt-length select,
+.admin-panel-shell main .dataTables_wrapper .dataTables_length select {
+  width: auto !important;
+  min-width: 5rem;
+  padding-right: 2.25rem !important;
+  background-position: right 0.75rem center !important;
+}
+
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-ordering-asc .dt-column-order::before,
+body.theme-light .admin-panel-shell main table.dataTable thead th.dt-ordering-desc .dt-column-order::after {
+  opacity: 0.9 !important;
+}
+
+body.theme-light .admin-panel-shell main table thead th.sorting::before,
+body.theme-light .admin-panel-shell main table thead th.sorting::after,
+body.theme-light .admin-panel-shell main table thead th.sorting_asc::before,
+body.theme-light .admin-panel-shell main table thead th.sorting_asc::after,
+body.theme-light .admin-panel-shell main table thead th.sorting_desc::before,
+body.theme-light .admin-panel-shell main table thead th.sorting_desc::after {
+  color: #a99f8d !important;
+  opacity: 0.55 !important;
+}
+
+/* Estados en tablas del panel: píldoras claras con indicador circular. */
+body.theme-light .admin-panel-shell main table tbody td .badge-status-confirmada,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-completada,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-success {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #c9e3d5 !important;
+  color: #087c50 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-cancelada,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #f3d2d2 !important;
+  color: #b42332 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-reservada,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-pendiente,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #f4e6c8 !important;
+  color: #805c1e !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-default,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #e8e5df !important;
+  color: #514b42 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-confirmada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-completada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-success::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #16875b;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-cancelada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-danger::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #c93645;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-reservada::before,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-pendiente::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-warning::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #a47725;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-default::before,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-secondary::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: #756f65;
+  content: "";
+}
+
+body.theme-light .admin-panel-shell main table tbody td .badge-status-confirmada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-completada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-cancelada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-reservada i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-pendiente i,
+body.theme-light .admin-panel-shell main table tbody td .badge-status-default i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-success i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-danger i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-warning i,
+body.theme-light .admin-panel-shell main table tbody td .badge.bg-secondary i {
+  display: none;
+}
+
+/* Botones iconográficos de acciones uniformes en las tablas del panel. */
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi),
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi) {
+  width: 46px;
+  min-width: 46px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0 2px;
+  background: #fff !important;
+  color: #51452f !important;
+  border: 1px solid #d5d9df !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+  vertical-align: middle;
+}
+
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi):hover,
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi):hover,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi):focus-visible,
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi):focus-visible {
+  background: #fffaf0 !important;
+  border-color: #bfae91 !important;
+  box-shadow: 0 3px 8px rgba(44, 36, 25, 0.14) !important;
+}
+
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-pencil) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-pencil-fill) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-pencil-square) > i {
+  color: #a47725 !important;
+}
+
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi-trash) > i,
+body.theme-light .admin-panel-shell main table tbody td button.btn:has(> i.bi-trash-fill) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-trash) > i,
+body.theme-light .admin-panel-shell main table tbody td a.btn:has(> i.bi-trash-fill) > i {
+  color: #dc3545 !important;
+}
+
+body.theme-light .admin-panel-shell main table tbody td:has(a.btn:has(> i.bi)),
+body.theme-light .admin-panel-shell main table tbody td:has(button.btn:has(> i.bi)) {
+  min-width: 110px;
+  white-space: nowrap;
+}
+
+.admin-panel-shell main .dt-buttons {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 2px auto;
+}
+
+.admin-panel-shell main .dt-buttons .dt-btn-excel,
+.admin-panel-shell main .dt-buttons .dt-btn-pdf,
+.admin-panel-shell main .dt-buttons .dt-btn-print {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 36px;
+  flex: 0 0 auto !important;
+  padding: 6px 12px !important;
+}
+
+@media (max-width: 575.98px) {
+  .admin-panel-shell main .dt-buttons {
+    margin: 0.5rem auto;
+  }
+}
+
+body.client-site.theme-light main .image-source-caption {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem auto 0 !important;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(137, 103, 41, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.96);
+  color: #60491e !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+  box-shadow: 0 3px 10px rgba(48, 41, 31, 0.14);
 }

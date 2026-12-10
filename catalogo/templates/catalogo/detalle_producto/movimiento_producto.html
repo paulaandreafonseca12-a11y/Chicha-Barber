@@ -127,6 +127,31 @@
 
         <div class="card-body">
 
+            <!-- Barra superior con botones de filtro Bootstrap -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h6 class="mb-0 fw-bold">
+                    <i class="bi bi-arrow-left-right me-1 text-warning"></i> Historial de Movimientos
+                </h6>
+
+                <div id="filtrosTipoMovimientos" class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar movimientos por tipo">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-info fw-semibold rounded-3 px-3 py-1 active"
+                            data-filtro="todos">
+                        Todos
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="entrada">
+                        Entradas
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary text-white-50 fw-semibold rounded-3 px-3 py-1"
+                            data-filtro="salida">
+                        Salidas
+                    </button>
+                </div>
+            </div>
+
             <div class="table-responsive">
 
                 <table id="tablaMovimientos"
@@ -169,7 +194,7 @@
 
                     {% for movimiento in movimientos %}
 
-                    <tr>
+                    <tr data-tipo="{{ movimiento.tipo|default:'' }}">
 
                         <!-- PRODUCTO -->
                         <td>
@@ -344,5 +369,53 @@
 <script src="{% static 'js/datatables.js' %}"></script>
 
 <script src="{% static 'js/tconf/tconf-tablaMovimientos.js' %}"></script>
+<script>
+    $(function () {
+        let filtroTipoMovimientoActual = 'todos';
+
+        function marcarBotonActivo($botonSeleccionado) {
+            $('#filtrosTipoMovimientos button')
+                .removeClass('active btn-outline-info text-info')
+                .addClass('btn-outline-secondary text-white-50');
+
+            $botonSeleccionado
+                .removeClass('btn-outline-secondary text-white-50')
+                .addClass('active btn-outline-info');
+        }
+
+        const $tablaEl = $('#tablaMovimientos');
+        if (window.jQuery && $.fn.dataTable && $.fn.dataTable.isDataTable($tablaEl)) {
+            const tabla = $tablaEl.DataTable();
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tablaMovimientos') {
+                    return true;
+                }
+                if (filtroTipoMovimientoActual === 'todos') {
+                    return true;
+                }
+
+                const rowNode = tabla.row(dataIndex).node();
+                const tipoFila = $(rowNode).attr('data-tipo');
+                return tipoFila === filtroTipoMovimientoActual;
+            });
+
+            $('#filtrosTipoMovimientos button').on('click', function () {
+                marcarBotonActivo($(this));
+                filtroTipoMovimientoActual = $(this).data('filtro');
+                tabla.draw();
+            });
+        } else {
+            $('#filtrosTipoMovimientos button').on('click', function () {
+                marcarBotonActivo($(this));
+                const filtro = $(this).data('filtro');
+                $('#tablaMovimientos tbody tr[data-tipo]').each(function () {
+                    const tipo = $(this).attr('data-tipo');
+                    $(this).toggle(filtro === 'todos' || tipo === filtro);
+                });
+            });
+        }
+    });
+</script>
 
 {% endblock scripts %}
