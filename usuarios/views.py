@@ -4,11 +4,16 @@ from django.contrib.auth import login, update_session_auth_hash
 from django.core.exceptions import ValidationError
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.tokens import default_token_generator
+from django.contrib.auth.views import PasswordResetConfirmView
 from django.core.paginator import Paginator
-from django.utils.http import urlsafe_base64_encode
+from django.utils.http import (
+    urlsafe_base64_encode,
+    url_has_allowed_host_and_scheme,
+)
 from django.utils.encoding import force_bytes
 
 import re
+from urllib.parse import urlencode
 
 from .models import (
     Usuario,
@@ -443,7 +448,26 @@ def eliminar_usuario(request, pk):
 # RECUPERAR CONTRASEÑA
 # ==========================================================
 
+def _next_seguro(request):
+    """Devuelve la URL 'next' solo si apunta a este mismo sitio."""
+    next_url = request.POST.get('next') or request.GET.get('next') or ''
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return next_url
+    return ''
+
+
 def recuperar_password_view(request):
+
+    next_url = _next_seguro(request)
+
+    contexto_base = {
+        'titulo': 'Recuperar Contraseña',
+        'next': next_url,
+    }
 
     if request.method == 'POST':
 
@@ -469,15 +493,10 @@ def recuperar_password_view(request):
                     "con ese correo."
                 )
 
-                context = {
-                    'form': form,
-                    'titulo': 'Recuperar Contraseña',
-                }
-
                 return render(
                     request,
                     'registration/recuperar.html',
-                    context
+                    {**contexto_base, 'form': form}
                 )
 
             uid = urlsafe_base64_encode(
@@ -491,6 +510,10 @@ def recuperar_password_view(request):
             reset_url = request.build_absolute_uri(
                 f'/recuperar/{uid}/{token}/'
             )
+
+            # El enlace del correo recuerda a dónde volver
+            if next_url:
+                reset_url += '?' + urlencode({'next': next_url})
 
             try:
 
@@ -509,15 +532,10 @@ def recuperar_password_view(request):
                     "Intenta nuevamente."
                 )
 
-                context = {
-                    'form': form,
-                    'titulo': 'Recuperar Contraseña',
-                }
-
                 return render(
                     request,
                     'registration/recuperar.html',
-                    context
+                    {**contexto_base, 'form': form}
                 )
 
             return redirect(
@@ -528,16 +546,44 @@ def recuperar_password_view(request):
 
         form = RecuperarPasswordForm()
 
-    context = {
-        'form': form,
-        'titulo': 'Recuperar Contraseña',
-    }
-
     return render(
         request,
         'registration/recuperar.html',
-        context
+        {**contexto_base, 'form': form}
     )
+
+
+class RestablecerPasswordView(PasswordResetConfirmView):
+    """
+    Igual que PasswordResetConfirmView, pero:
+    - Inicia sesión automáticamente al cambiar la contraseña
+      (Django la cierra por defecto al cambiarla).
+    - Vuelve a la página indicada en ?next= (por ejemplo, el perfil).
+    """
+
+    post_reset_login = True
+    post_reset_login_backend = 'django.contrib.auth.backends.ModelBackend'
+
+    def dispatch(self, request, *args, **kwargs):
+        # Django redirige al quitar el token y pierde el ?next=,
+        # por eso se guarda en la sesión.
+        next_url = request.GET.get('next', '')
+        if next_url and url_has_allowed_host_and_scheme(
+            next_url,
+            allowed_hosts={request.get_host()},
+            require_https=request.is_secure(),
+        ):
+            request.session['reset_next'] = next_url
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        self.next_url = self.request.session.get('reset_next', '')
+        response = super().form_valid(form)
+        self.request.session.pop('reset_next', None)
+        return response
+
+    def get_success_url(self):
+        return getattr(self, 'next_url', '') or super().get_success_url()
 
 
 # ==========================================================
@@ -831,4 +877,4 @@ def detalle_notificacion(request, pk):
     return render(request, 'private/detalle_notificacion.html', context)
 
 def terminos(request):
-    return render(request, "usuarios/terminos.html") 
+    return render(request, "usuarios/terminos.html")

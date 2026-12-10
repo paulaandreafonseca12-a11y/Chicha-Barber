@@ -41,6 +41,12 @@ validador_solo_numeros = RegexValidator(
 )
 
 
+def validar_email_com(value):
+    """Solo acepta correos que terminen exactamente en .com"""
+    if not value.strip().lower().endswith('.com'):
+        raise ValidationError('El correo debe terminar en .com')
+
+
 def validar_foto(foto):
     """Valida tamaño y tipo SOLO cuando se sube un archivo nuevo."""
     if isinstance(foto, UploadedFile):
@@ -75,9 +81,12 @@ def campo_email(placeholder='correo@ejemplo.com'):
     return forms.EmailField(
         max_length=MAX_EMAIL,
         label='Correo electrónico',
+        validators=[validar_email_com],
         widget=forms.EmailInput(attrs={
             'class': 'form-control',
-            'placeholder': placeholder
+            'placeholder': placeholder,
+            'pattern': r'.+@.+\.com$',
+            'title': 'El correo debe terminar en .com',
         })
     )
 
@@ -442,6 +451,7 @@ class RecuperarPasswordForm(forms.Form):
 
         return email
 
+
 # ==========================================================
 # NUEVA CONTRASEÑA (recuperación)
 # ==========================================================
@@ -452,7 +462,7 @@ class NuevaPasswordForm(SetPasswordForm):
         super().__init__(*args, **kwargs)
         for nombre in ('new_password1', 'new_password2'):
             self.fields[nombre].widget.attrs.update({
-                'class':'cb-input',
+                'class': 'cb-input',
                 'maxlength': MAX_PASSWORD,
                 'autocomplete': 'new-password',
             })

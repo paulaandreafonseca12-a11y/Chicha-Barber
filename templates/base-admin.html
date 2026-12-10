@@ -402,6 +402,57 @@
         });
     </script>
 
+    <!-- ========================= -->
+    <!-- CIERRE CRUZADO: chat IA <-> menú de accesibilidad -->
+    <!-- ========================= -->
+    <script>
+    (function () {
+        function accesibilidadAbierta() {
+            var m = document.querySelector('.asw-container .asw-menu');
+            if (!m) return false;
+            var cs = getComputedStyle(m);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+            var r = m.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 &&
+                   r.right > 0 && r.bottom > 0 &&
+                   r.left < window.innerWidth && r.top < window.innerHeight;
+        }
+
+        function cerrarAccesibilidad() {
+            if (!accesibilidadAbierta()) return;
+            var x = document.querySelector('.asw-container .asw-menu-close');
+            if (x) x.click();
+        }
+
+        function chatAbierto() {
+            var w = document.getElementById('chatWidget');
+            return !!w && w.style.display !== 'none';
+        }
+
+        // 1) Al abrir el chat, se cierra accesibilidad
+        var abrirOriginal = window.abrirChat;
+        window.abrirChat = function () {
+            cerrarAccesibilidad();
+            abrirOriginal();
+        };
+
+        // 2) Al abrir accesibilidad, se cierra el chat
+        // 3) Clic en cualquier otro lado, se cierran ambos
+        document.addEventListener('click', function (e) {
+            var t = e.target;
+
+            if (t.closest('.asw-menu-btn')) {
+                if (chatAbierto()) cerrarChat();
+                return;
+            }
+            if (t.closest('#chatWidget, #openChatBtn, .asw-container')) return;
+
+            if (chatAbierto()) cerrarChat();
+            cerrarAccesibilidad();
+        }, true);
+    })();
+    </script>
+
     <script>
         function setAsideOpen(isOpen) {
             const aside = document.querySelector('.admin-aside');

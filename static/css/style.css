@@ -8299,7 +8299,319 @@ body.theme-dark .admin-panel-shell main form:not(.d-inline):not(#chatForm) texta
     padding-right: 2.5rem;
 }
 
-<<<<<<< HEAD
+/* ===== Botones exportar (Excel, PDF, Imprimir) - mismo tamaño en TODAS las tablas ===== */
+.admin-panel-shell main .dt-buttons {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.admin-panel-shell main .dt-buttons .dt-button,
+.admin-panel-shell main .dt-buttons button.btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  border-radius: 10px !important;
+  margin: 0 !important;
+}
+
+.admin-panel-shell main .dt-buttons .dt-button i,
+.admin-panel-shell main .dt-buttons .dt-button svg {
+  font-size: 1rem;
+  width: 1em;
+  height: 1em;
+  margin: 0 !important;
+}
+
+/* Evita que la celda del layout de DataTables estire los botones */
+.admin-panel-shell main .dt-layout-cell:has(.dt-buttons) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+/* ===== Chat IA en modo claro: dorado igual que el botón flotante ===== */
+body.theme-light .chat-widget {
+  border-color: rgba(255, 193, 7, 0.45) !important;
+  box-shadow: 0 20px 60px rgba(44, 36, 25, 0.18), 0 0 0 1px rgba(255, 193, 7, 0.2) !important;
+}
+
+/* Encabezado */
+body.theme-light .chat-widget .chat-header {
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%) !important;
+}
+body.theme-light .chat-widget .chat-avatar {
+  background: rgba(23, 23, 23, 0.1) !important;
+  border-color: rgba(23, 23, 23, 0.25) !important;
+  color: #171717 !important;
+}
+body.theme-light .chat-widget .chat-title,
+body.theme-light .chat-widget .chat-status,
+body.theme-light .chat-widget .chat-btn,
+body.theme-light .chat-widget .chat-btn:hover {
+  color: #171717 !important;
+}
+body.theme-light .chat-widget .chat-btn {
+  background: rgba(23, 23, 23, 0.1) !important;
+}
+body.theme-light .chat-widget .chat-btn:hover {
+  background: rgba(23, 23, 23, 0.2) !important;
+}
+
+/* Mensajes */
+body.theme-light .chat-widget .msg-ia-avatar {
+  background: linear-gradient(135deg, #ffc107, #e0a800) !important;
+  color: #171717 !important;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.4) !important;
+}
+body.theme-light .chat-widget .msg-ia-text {
+  background: rgba(255, 193, 7, 0.1) !important;
+  border-color: rgba(255, 193, 7, 0.35) !important;
+}
+body.theme-light .chat-widget .msg-ia-text strong,
+body.theme-light .chat-widget .msg-user-text strong {
+  color: #8a6d00 !important;
+}
+body.theme-light .chat-widget .msg-user-text {
+  background: linear-gradient(135deg, #ffc107, #e0a800) !important;
+  color: #171717 !important;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.35) !important;
+}
+body.theme-light .chat-widget .typing-dots span {
+  color: #e0a800 !important;
+}
+
+/* Pie del chat */
+body.theme-light .chat-widget .chat-footer {
+  border-top-color: rgba(255, 193, 7, 0.35) !important;
+}
+body.theme-light .chat-widget .chat-input {
+  border-color: rgba(255, 193, 7, 0.4) !important;
+}
+body.theme-light .chat-widget .chat-input:focus {
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.22) !important;
+}
+body.theme-light .chat-widget .chat-send-btn {
+  background: #ffc107 !important;
+  background-image: none !important;
+  border-color: #ffc107 !important;
+  color: #171717 !important;
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3) !important;
+}
+body.theme-light .chat-widget .chat-send-btn:hover,
+body.theme-light .chat-widget .chat-send-btn:focus-visible {
+  background: #e0a800 !important;
+  border-color: #e0a800 !important;
+  box-shadow: 0 6px 20px rgba(255, 193, 7, 0.45) !important;
+}
+
+/* Barra de scroll */
+body.theme-light .chat-widget .chat-body {
+  scrollbar-color: rgba(255, 193, 7, 0.5) transparent;
+}
+body.theme-light .chat-widget .chat-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 193, 7, 0.5);
+}
+/* ===== Menú de accesibilidad en dorado (igual que el botón flotante) ===== */
+html body .asw-container .asw-menu {
+  background-color: #fffaf0 !important;
+  border: 1px solid rgba(255, 193, 7, 0.45) !important;
+  box-shadow: 0 20px 60px rgba(44, 36, 25, 0.22) !important;
+}
+
+/* Encabezado */
+html body .asw-container .asw-menu-header {
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%) !important;
+  color: #171717 !important;
+}
+html body .asw-container .asw-menu-header,
+html body .asw-container .asw-menu-header * {
+  color: #171717 !important;
+}
+html body .asw-container .asw-menu-header svg,
+html body .asw-container .asw-menu-header svg * {
+  fill: #171717 !important;
+}
+
+/* Botones redondos de reiniciar y cerrar */
+html body .asw-container .asw-menu-reset,
+html body .asw-container .asw-menu-close {
+  background: rgba(23, 23, 23, 0.12) !important;
+  border: 0 !important;
+}
+html body .asw-container .asw-menu-reset:hover,
+html body .asw-container .asw-menu-close:hover {
+  background: rgba(23, 23, 23, 0.25) !important;
+}
+
+/* Tarjetas y controles */
+html body .asw-container .asw-card,
+html body .asw-container .asw-select select {
+  border-color: rgba(255, 193, 7, 0.35) !important;
+}
+html body .asw-container .asw-btn:hover,
+html body .asw-container .asw-adjust-font .asw-adjust-btn:hover {
+  border-color: #ffc107 !important;
+}
+
+/* Opciones activadas */
+html body .asw-container .asw-btn.asw-selected,
+html body .asw-container .asw-adjust-btn.asw-selected {
+  background-color: #ffc107 !important;
+  border-color: #e0a800 !important;
+  color: #171717 !important;
+}
+html body .asw-container .asw-btn.asw-selected *,
+html body .asw-container .asw-btn.asw-selected svg * {
+  color: #171717 !important;
+  fill: #171717 !important;
+}
+
+/* Pie del menú */
+html body .asw-container .asw-footer a,
+html body .asw-container .asw-footer a * {
+  color: #8a6d00 !important;
+}
+html body .asw-container .asw-footer a:hover {
+  color: #171717 !important;
+}
+
+/* Barra de scroll */
+html body .asw-container .asw-menu-content {
+  scrollbar-color: rgba(255, 193, 7, 0.6) transparent;
+}
+html body .asw-container .asw-menu-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 193, 7, 0.6);
+}
+
+/* ===== Login / Recuperar / Restablecer en modo claro: vidrio marfil y bronce ===== */
+
+/* Tarjeta: funciona con <main class="form-box"> y con <div class="form-box"> */
+body.theme-light .form-box.form-box {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg,
+              rgba(255, 250, 240, 0.80) 0%,
+              rgba(236, 222, 192, 0.76) 55%,
+              rgba(205, 185, 146, 0.72) 100%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(169, 135, 79, 0.55) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 20px 50px rgba(44, 36, 25, 0.28),
+              inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Franja bronce superior (igual que la tarjeta del perfil) */
+body.theme-light .form-box.form-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #c4a66a, #a9874f, #c4a66a);
+}
+
+/* Marca: sin sombra, porque ensucia el texto con degradado dorado */
+body.theme-light .brand-name,
+body.theme-light .form-box .form-heading {
+  text-shadow: none !important;
+}
+body.theme-light .brand-sub {
+  color: #6e5120 !important;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(255, 250, 240, 0.7);
+}
+
+/* Textos dentro de la tarjeta */
+body.theme-light .form-box p,
+body.theme-light .form-box .text-white,
+body.theme-light .form-box .text-white-50,
+body.theme-light .form-box .text-secondary,
+body.theme-light .form-box .text-muted,
+body.theme-light .form-box .form-hint {
+  color: #5d5241 !important;
+  opacity: 1 !important;
+}
+
+body.theme-light .form-box .cb-label {
+  color: #8a642c !important;
+  font-weight: 700;
+}
+
+/* Campos */
+body.theme-light .form-box .cb-input {
+  background-color: rgba(255, 254, 250, 0.92) !important;
+  border: 1px solid #d5c8ae !important;
+  color: #30291f !important;
+}
+body.theme-light .form-box .cb-input::placeholder {
+  color: #867b68 !important;
+}
+body.theme-light .form-box .cb-input:focus {
+  background-color: #ffffff !important;
+  border-color: #a9874f !important;
+  box-shadow: 0 0 0 0.2rem rgba(169, 135, 79, 0.22) !important;
+}
+body.theme-light .form-box .input-icon { color: #896729 !important; }
+body.theme-light .form-box .input-eye,
+body.theme-light .form-box .pwd-toggle-btn { color: #6c6253 !important; }
+body.theme-light .form-box .pwd-toggle-btn:hover { color: #795923 !important; }
+
+/* Botón y enlaces */
+body.theme-light .form-box .btn-auth {
+  background: linear-gradient(135deg, #c4a66a 0%, #a9874f 100%) !important;
+  color: #30291f !important;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(121, 89, 35, 0.3);
+}
+body.theme-light .form-box .btn-auth:hover {
+  background: linear-gradient(135deg, #d2b77f 0%, #b39255 100%) !important;
+  transform: translateY(-2px);
+}
+body.theme-light .form-box .aux-link,
+body.theme-light .form-box .forgot-link,
+body.theme-light .form-box .terminos-link {
+  color: #795923 !important;
+  font-weight: 600;
+}
+body.theme-light .form-box .aux-link:hover,
+body.theme-light .form-box .forgot-link:hover {
+  color: #5a3f14 !important;
+}
+body.theme-light .form-box .terminos-label { color: #30291f !important; }
+
+/* Mensajes de error: el texto rosado era ilegible sobre fondo claro */
+body.theme-light .usuarios-recuperar__div-1,
+body.theme-light .auth-alert {
+  background-color: rgba(220, 53, 69, 0.12) !important;
+  border: 1px solid rgba(220, 53, 69, 0.45) !important;
+  color: #842029 !important;
+}
+body.theme-light .usuarios-recuperar__div-1 p,
+body.theme-light .auth-alert p { color: #842029 !important; }
+
+/* Ícono de éxito (página "contraseña restablecida") */
+body.theme-light .success-icon {
+  background: rgba(255, 250, 240, 0.8);
+  border-color: #a9874f !important;
+  color: #795923 !important;
+  box-shadow: 0 0 20px rgba(169, 135, 79, 0.3);
+}
 body.client-site.theme-light main .card .text-warning:not(.btn):not(.badge),
 body.client-site.theme-light main #no-results .text-warning {
   color: #795923 !important;

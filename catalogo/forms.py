@@ -2,6 +2,7 @@ import re
 from decimal import Decimal
 
 from django import forms
+from django.db.models.functions import Lower, Trim
 
 from .models import (
     Producto,
@@ -271,10 +272,28 @@ class ProductoForm(forms.ModelForm):
     def clean_nombre(self):
         nombre = self.cleaned_data.get('nombre')
 
-        return validar_texto(
+        nombre = validar_texto(
             nombre,
             'nombre del producto'
         )
+
+        productos_existentes = Producto.objects.annotate(
+            nombre_normalizado=Lower(Trim('nombre'))
+        ).filter(
+            nombre_normalizado=nombre.lower()
+        )
+
+        if self.instance.pk:
+            productos_existentes = productos_existentes.exclude(
+                pk=self.instance.pk
+            )
+
+        if productos_existentes.exists():
+            raise forms.ValidationError(
+                'Ya existe un producto registrado con ese nombre.'
+            )
+
+        return nombre
 
     # VALIDAR DESCRIPCIÓN
 

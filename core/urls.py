@@ -3,6 +3,7 @@ from django.urls import include, path
 from django.contrib.auth import views as auth_views
 from core.views import inicio, inicio_admin, CustomLoginView
 from usuarios import views as views_usuarios
+from usuarios.views import RestablecerPasswordView
 from usuarios.forms import NuevaPasswordForm
 
 
@@ -46,7 +47,7 @@ urlpatterns = [
 
 path(
     'recuperar/<uidb64>/<token>/',
-    auth_views.PasswordResetConfirmView.as_view(
+    RestablecerPasswordView.as_view(
         template_name='registration/recuperar_confirmar.html',
         form_class=NuevaPasswordForm,
     ),
