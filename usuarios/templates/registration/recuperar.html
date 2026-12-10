@@ -38,6 +38,7 @@
 
         <form method="post">
             {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
 
             <label class="form-label cb-label">Correo Electrónico</label>
             <div class="position-relative mb-3">
@@ -59,7 +60,7 @@
         </form>
 
         <div class="mt-4 text-center">
-            <a href="{% url 'login' %}" class="aux-link small">← Volver al inicio de sesión</a>
+            <a href="{% if next %}{{ next }}{% else %}{% url 'login' %}{% endif %}" class="aux-link small">← Volver {% if next %}al perfil{% else %}al inicio de sesión{% endif %}</a>
         </div>
 
     </main>

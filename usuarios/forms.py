@@ -11,7 +11,7 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, SetP
 # LÍMITES (se validan SIEMPRE en el servidor)
 # ==========================================================
 
-MAX_EMAIL = 254
+MAX_EMAIL = 100
 MAX_NOMBRE = 30
 MIN_NOMBRE = 2
 MAX_PASSWORD = 100
@@ -39,6 +39,12 @@ validador_solo_numeros = RegexValidator(
     regex=r'^\d+$',
     message='Solo se permiten números, sin espacios ni letras.'
 )
+
+
+def validar_email_com(value):
+    """Solo acepta correos que terminen exactamente en .com"""
+    if not value.strip().lower().endswith('.com'):
+        raise ValidationError('El correo debe terminar en .com')
 
 
 def validar_foto(foto):
@@ -75,9 +81,12 @@ def campo_email(placeholder='correo@ejemplo.com'):
     return forms.EmailField(
         max_length=MAX_EMAIL,
         label='Correo electrónico',
+        validators=[validar_email_com],
         widget=forms.EmailInput(attrs={
             'class': 'form-control',
-            'placeholder': placeholder
+            'placeholder': placeholder,
+            'pattern': r'.+@.+\.com$',
+            'title': 'El correo debe terminar en .com',
         })
     )
 
@@ -442,6 +451,7 @@ class RecuperarPasswordForm(forms.Form):
 
         return email
 
+
 # ==========================================================
 # NUEVA CONTRASEÑA (recuperación)
 # ==========================================================
@@ -452,6 +462,7 @@ class NuevaPasswordForm(SetPasswordForm):
         super().__init__(*args, **kwargs)
         for nombre in ('new_password1', 'new_password2'):
             self.fields[nombre].widget.attrs.update({
+                'class': 'cb-input',
                 'maxlength': MAX_PASSWORD,
                 'autocomplete': 'new-password',
             })
