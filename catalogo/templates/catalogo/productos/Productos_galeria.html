@@ -246,14 +246,17 @@
 
     /* 3. Selector "Más vendidos" que quedaba oscuro con texto ilegible */
     [data-bs-theme="light"] .productos-galeria #orden-productos,
-    body.light-mode .productos-galeria #orden-productos {
+    body.light-mode .productos-galeria #orden-productos,
+    body.theme-light .productos-galeria #orden-productos {
         background-color: #ffffff !important;
         color: #212529 !important;
         border-color: #ced4da !important;
+        color-scheme: light;
     }
 
     [data-bs-theme="light"] .productos-galeria #orden-productos option,
-    body.light-mode .productos-galeria #orden-productos option {
+    body.light-mode .productos-galeria #orden-productos option,
+    body.theme-light .productos-galeria #orden-productos option {
         background-color: #ffffff !important;
         color: #212529 !important;
     }
