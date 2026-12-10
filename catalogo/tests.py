@@ -107,6 +107,38 @@ class ProductoSanitizacionXSSValidationTestCase(TestCase):
         # Verifica relación con marca y despliegue en __str__
         self.assertIn("Marca Segura", str(producto))
 
+    def test_rejects_duplicate_product_name_ignoring_case_and_whitespace(self):
+        Producto.objects.create(nombre="Pomada Reuzel")
+        form_data = {
+            'nombre': '  pomada reuzel  ',
+            'descripcion': "Descripción válida.",
+            'codigo_categoria': self.categoria.pk,
+            'codigo_marca': self.marca_activa.pk,
+            'precio': '25000.00',
+            'estado': True,
+        }
+
+        form = ProductoForm(data=form_data)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn('nombre', form.errors)
+        self.assertIn('Ya existe un producto registrado', form.errors['nombre'][0])
+
+    def test_product_can_be_edited_without_changing_its_name(self):
+        producto = Producto.objects.create(nombre="Pomada Reuzel")
+        form_data = {
+            'nombre': 'Pomada Reuzel',
+            'descripcion': "Descripción actualizada.",
+            'codigo_categoria': self.categoria.pk,
+            'codigo_marca': self.marca_activa.pk,
+            'precio': '25000.00',
+            'estado': True,
+        }
+
+        form = ProductoForm(data=form_data, instance=producto)
+
+        self.assertTrue(form.is_valid(), form.errors)
+
     def test_name_max_length_exceeded(self):
         """Rechaza nombres que superen la longitud máxima de 100 caracteres."""
         nombre_largo = "A" * 105
