@@ -8,6 +8,7 @@ media
 # Django Migrations
 **/migrations/*.py
 !**/migrations/__init__.py
+!servicios/migrations/*.py
 
 # Assets
 node_modules/

@@ -12,7 +12,7 @@ def renombrar_imagen_servicio(instance, filename):
 
 
 class Servicios(models.Model):
-    nombre = models.CharField(max_length=150, verbose_name="Nombre")
+    nombre = models.CharField(max_length=150, unique=True, verbose_name="Nombre")
     precio = models.DecimalField(
         max_digits=10, decimal_places=2, verbose_name="Precio"
     )

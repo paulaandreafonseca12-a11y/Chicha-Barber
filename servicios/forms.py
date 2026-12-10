@@ -14,6 +14,7 @@ class ValidacionServicioMixin:
             'required': 'Ingrese el nombre del servicio.',
             'invalid': 'Use solo letras y espacios; el nombre no admite números.',
             'max_length': 'El nombre del servicio no puede superar 150 caracteres.',
+            'unique': 'Ya existe un servicio con este nombre.',
         })
         self.fields['precio'].error_messages.update({
             'required': 'Ingrese el precio usando solo números.',
@@ -43,6 +44,11 @@ class ValidacionServicioMixin:
             raise forms.ValidationError(
                 'El nombre contiene caracteres no permitidos.'
             )
+        servicios_existentes = Servicios.objects.filter(nombre__iexact=nombre)
+        if self.instance.pk:
+            servicios_existentes = servicios_existentes.exclude(pk=self.instance.pk)
+        if servicios_existentes.exists():
+            raise forms.ValidationError('Ya existe un servicio con este nombre.')
         return nombre
 
     def clean_precio(self):
