@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.db import models
+from django.db.models.functions import Lower, Trim
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
@@ -329,6 +330,12 @@ class Producto(models.Model):
         verbose_name = "Producto"
         verbose_name_plural = "Productos"
         ordering = ["nombre"]
+        constraints = [
+            models.UniqueConstraint(
+                Lower(Trim("nombre")),
+                name="catalogo_producto_nombre_normalizado_uniq",
+            ),
+        ]
 
 
 # ==========================================================

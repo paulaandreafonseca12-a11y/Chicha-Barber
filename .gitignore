@@ -8,6 +8,7 @@ media
 # Django Migrations
 **/migrations/*.py
 !**/migrations/__init__.py
+!catalogo/migrations/0003_producto_catalogo_producto_nombre_normalizado_uniq.py
 
 # Assets
 node_modules/
