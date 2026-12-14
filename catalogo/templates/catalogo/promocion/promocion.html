@@ -81,6 +81,7 @@
                         <!-- Imagen en Proporción 1:1 -->
                         <div class="ratio ratio-1x1 overflow-hidden position-relative bg-dark">
                             <img src="{% if promocion.imagen %}{{ promocion.imagen.url }}{% else %}{% static 'img/Fondo.png' %}{% endif %}"
+                                 data-image-source-name="{{ promocion.fuente_imagen }}"
                                  loading="lazy"
                                  class="w-100 h-100 object-fit-cover"
                                  alt="{{ promocion.nombre }}"

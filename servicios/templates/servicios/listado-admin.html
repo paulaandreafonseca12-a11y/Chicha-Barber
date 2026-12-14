@@ -146,8 +146,9 @@
 
                                 {% if servicio.imagen %}
                                     <img src="{{ servicio.imagen.url }}"
+                                         data-image-source-name="{{ servicio.fuente_imagen }}"
                                          class="servicio-admin-thumb rounded-3 me-3 border border-secondary border-opacity-25 shadow-sm"
-                                         alt="{{ servicio.nombre }}">
+                                                 alt="{{ servicio.nombre }}">
                                 {% else %}
                                     <div class="bg-black bg-opacity-50 border border-secondary border-opacity-25 rounded-3 d-flex align-items-center justify-content-center me-3 shadow-sm"
                                          style="width:55px;height:55px;">
@@ -159,6 +160,9 @@
                                     <h6 class="mb-0 fw-bold text-white">
                                         {{ servicio.nombre }}
                                     </h6>
+                                    <small class="text-white-50">
+                                        Fuente: {{ servicio.fuente_imagen|default:"Chicha Barber - Fuente propia" }}
+                                    </small>
                                 </div>
 
                             </div>

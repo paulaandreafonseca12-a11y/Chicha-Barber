@@ -4,6 +4,21 @@
 {% block content %}
 <!-- Contenedor principal con espaciado lateral para separarlo del panel izquierdo -->
 <div class="container py-4 px-md-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="{% url 'ver_agenda' %}" class="btn btn-sm bg-white border border-light-subtle shadow-sm fw-bold px-3 text-dark ms-auto">
+            <i class="bi bi-arrow-left me-2"></i>Volver a la Agenda
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm border-0" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
     <!-- Contenedor Principal Adaptado a Tema Blanco -->
     <div class="card text-dark border border-secondary border-opacity-10 shadow-sm bg-white">
         <div class="card-header py-3 bg-light d-flex justify-content-between align-items-center gap-3 flex-wrap reservas-gestion-turno__div-1">
@@ -15,13 +30,13 @@
         <div class="card-body p-4">
             <div class="table-responsive">
                 <table class="table align-middle mb-0 w-100 reservas-gestion-turno__table-2" data-admin-datatable data-admin-table-actions data-order='[[0, "asc"]]'>
-                    <thead class="reservas-gestion-turno__thead-3 thead-negro">
+                    <thead class="reservas-gestion-turno__thead-3 thead-agenda">
                         <tr>
-                            <th class="ps-4 py-3 text-secondary fw-bold small text-uppercase">Día / Fecha</th>
-                            <th class="text-secondary fw-bold small text-uppercase">Estado</th>
-                            <th class="text-center text-secondary fw-bold small text-uppercase">Turnos Disponibles</th>
-                            <th class="text-center text-secondary fw-bold small text-uppercase">Citas Ya Reservadas</th>
-                            <th class="text-end pe-4 text-secondary fw-bold small text-uppercase">Acciones</th>
+                            <th class="ps-4 py-3 fw-bold small text-uppercase">Día / Fecha</th>
+                            <th class="fw-bold small text-uppercase">Estado</th>
+                            <th class="text-center fw-bold small text-uppercase">Turnos Disponibles</th>
+                            <th class="text-center fw-bold small text-uppercase">Citas Ya Reservadas</th>
+                            <th class="text-end pe-4 fw-bold small text-uppercase">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -57,12 +72,12 @@
                             </td>
                             <td class="text-end pe-4">
                                 {% if dia.disponible %}
-                                    <button class="btn btn-danger btn-sm px-3 shadow-sm" 
+                                    <button class="btn btn-danger btn-sm px-3 shadow-sm"
                                             onclick="confirmarDesactivar('{{ dia.fecha|date:'Y-m-d' }}', '{{ dia.fecha|date:'l d/m' }}', {{ dia.reservas }})">
                                         <i class="bi bi-toggle-off me-1"></i> Desactivar
                                     </button>
                                 {% else %}
-                                    <button class="btn btn-success btn-sm px-3 shadow-sm" 
+                                    <button class="btn btn-success btn-sm px-3 shadow-sm"
                                             onclick="abrirModalActivar('{{ dia.fecha|date:'Y-m-d' }}', '{{ dia.fecha|date:'l d/m' }}')">
                                         <i class="bi bi-toggle-on me-1"></i> Activar Agenda
                                     </button>
@@ -77,7 +92,7 @@
     </div>
 </div>
 
-<!-- Modal Activar Agenda (Estilizado a Tema Blanco Moderno) -->
+<!-- Modal Activar Agenda -->
 <div class="modal fade" id="modalActivar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content bg-white text-dark border-0 shadow">
@@ -92,7 +107,7 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label fw-bold text-secondary small text-uppercase">Barbero(s)</label>
-                        <select name="barbero" class="form-select custom-white-input" required>
+                        <select name="barbero" class="form-select" required>
                             <option value="todos">Todos los barberos activos</option>
                             {% for barbero in barberos %}
                                 <option value="{{ barbero.id }}">{{ barbero.get_full_name }}</option>
@@ -102,17 +117,17 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-bold text-secondary small text-uppercase">Hora Inicio (24h)</label>
-                            <input type="number" name="hora_inicio" class="form-control custom-white-input" value="8" min="0" max="23">
+                            <input type="number" name="hora_inicio" class="form-control" value="8" min="0" max="23">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-bold text-secondary small text-uppercase">Hora Fin (24h)</label>
-                            <input type="number" name="hora_fin" class="form-control custom-white-input" value="18" min="0" max="23">
+                            <input type="number" name="hora_fin" class="form-control" value="18" min="0" max="23">
                         </div>
                     </div>
 <!-- Sección de Almuerzo (adaptable a modo claro y oscuro) -->
     <div class="row p-2 rounded mb-3 mx-0 reservas-gestion-turno__almuerzo">
             <div class="col-12 px-1">
-            <label class="form-label fw-bold text-warning small text-uppercase mb-2">Excluir Hora de Almuerzo (Opcional)</label>
+            <label class="form-label fw-bold text-primary small text-uppercase mb-2">Excluir Hora de Almuerzo (Opcional)</label>
         </div>
         <div class="col-md-6 mb-2 px-1">
             <label class="small text-secondary">Inicio Almuerzo</label>
@@ -125,7 +140,7 @@
     </div>
                     <div class="mb-3">
                         <label class="form-label fw-bold text-secondary small text-uppercase">Duración de cada Turno</label>
-                        <select name="duracion" class="form-select custom-white-input">
+                        <select name="duracion" class="form-select">
                             <option value="30">30 minutos</option>
                             <option value="45">45 minutos</option>
                             <option value="60" selected>1 hora</option>
@@ -148,7 +163,7 @@ function abrirModalActivar(fechaIso, fechaLegible) {
     document.getElementById('fechaLegibleActivar').textContent = fechaLegible;
     const form = document.getElementById('formActivar');
     form.action = `/reservas/gestion-dias/activar/${fechaIso}/`;
-    new bootstrap.Modal(document.getElementById('modalActivar')).show();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('modalActivar')).show();
 }
 
 function confirmarDesactivar(fechaIso, fechaLegible, reservas) {
@@ -169,30 +184,65 @@ function confirmarDesactivar(fechaIso, fechaLegible, reservas) {
     });
 }
 </script>
-
-<style>
-    /* Inputs blancos con bordes suaves consistentes */
-    .custom-white-input {
-        background-color: #ffffff !important;
-        border: 1px solid #dee2e6 !important;
-        color: #212529 !important;
-    }
-    /* Encabezado de la tabla en negro (antes blanco por .table-light) */
-    .thead-negro th {
-        background-color: #000000 !important;
-        color: rgba(255, 255, 255, 0.65) !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-    }
-    .custom-white-input:focus {
-        border-color: #0d6efd !important;
-        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15) !important;
-    }
-</style>
 {% endblock %}
 
 {% block scripts %}
 <link rel="stylesheet" href="{% static 'css/datatables.css' %}">
+<style>
+    /* Encabezado: blanco en modo claro */
+    table.reservas-gestion-turno__table-2 thead.thead-agenda,
+    table.reservas-gestion-turno__table-2 thead.thead-agenda tr {
+        background: transparent !important;
+    }
+    table.reservas-gestion-turno__table-2 thead.thead-agenda tr th {
+        background-color: #ffffff !important;
+        box-shadow: none !important;
+        color: #212529 !important;
+        border-bottom: 1px solid #dee2e6 !important;
+    }
+
+    /* Negro en modo oscuro */
+    table.reservas-gestion-turno__table-2.agenda-oscuro thead.thead-agenda tr th {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        border-bottom-color: #333333 !important;
+    }
+
+    /* Primera columna alineada a la izquierda */
+    table.reservas-gestion-turno__table-2 tr > :first-child {
+        text-align: left !important;
+    }
+
+    /* Espacio para la flecha en "Mostrar N registros" (los colores los pone el tema) */
+    .dt-length select, .dataTables_length select {
+        min-width: 5.5rem !important;
+        padding-right: 2.25rem !important;
+    }
+</style>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="{% static 'js/datatables.js' %}"></script>
 <script src="{% static 'js/tconf/tconf-tablasAdmin.js' %}"></script>
+<script>
+// Detecta el tema por el color que toma un texto ".text-dark": si es claro, el modo es oscuro
+(function () {
+    const tabla = document.querySelector('.reservas-gestion-turno__table-2');
+    if (!tabla) return;
+    const sonda = document.createElement('span');
+    sonda.className = 'text-dark';
+    sonda.hidden = true;
+    tabla.closest('.card').appendChild(sonda);
+
+    function ajustar() {
+        const [r, g, b] = getComputedStyle(sonda).color.match(/[\d.]+/g).map(Number);
+        tabla.classList.toggle('agenda-oscuro', (r + g + b) / 3 > 128);
+    }
+    // Se revisa de inmediato y otra vez por si el tema usa transiciones
+    function revisar() { ajustar(); setTimeout(ajustar, 400); }
+
+    const observador = new MutationObserver(revisar);
+    [document.documentElement, document.body].forEach(el => observador.observe(el, { attributes: true }));
+    document.addEventListener('click', () => setTimeout(revisar, 50));
+    revisar();
+})();
+</script>
 {% endblock scripts %}

@@ -135,6 +135,7 @@
                                 <!-- Imagen en Proporción 1:1 -->
                                 <div class="ratio ratio-1x1 overflow-hidden position-relative bg-dark">
                                     <img src="{% if producto.imagen %}{{ producto.imagen.url }}{% else %}{% static 'img/Aceite.jpg' %}{% endif %}"
+                                         data-image-source-name="{{ producto.fuente_imagen }}"
                                          loading="lazy"
                                          class="w-100 h-100 object-fit-cover"
                                          alt="{{ producto.nombre }}"

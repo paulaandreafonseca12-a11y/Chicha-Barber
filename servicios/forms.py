@@ -14,6 +14,7 @@ class ValidacionServicioMixin:
             'required': 'Ingrese el nombre del servicio.',
             'invalid': 'Use solo letras y espacios; el nombre no admite números.',
             'max_length': 'El nombre del servicio no puede superar 150 caracteres.',
+            'unique': 'Ya existe un servicio con este nombre.',
         })
         self.fields['precio'].error_messages.update({
             'required': 'Ingrese el precio usando solo números.',
@@ -43,6 +44,11 @@ class ValidacionServicioMixin:
             raise forms.ValidationError(
                 'El nombre contiene caracteres no permitidos.'
             )
+        servicios_existentes = Servicios.objects.filter(nombre__iexact=nombre)
+        if self.instance.pk:
+            servicios_existentes = servicios_existentes.exclude(pk=self.instance.pk)
+        if servicios_existentes.exists():
+            raise forms.ValidationError('Ya existe un servicio con este nombre.')
         return nombre
 
     def clean_precio(self):
@@ -73,7 +79,14 @@ class ValidacionServicioMixin:
 class ServiciosForm(ValidacionServicioMixin, ModelForm):
     class Meta:
         model = Servicios
-        fields = ['nombre', 'precio', 'duracion', 'descripcion', 'imagen']
+        fields = [
+            'nombre',
+            'precio',
+            'duracion',
+            'descripcion',
+            'imagen',
+            'fuente_imagen',
+        ]
         widgets = {
             'nombre': forms.TextInput(attrs={
                 'class': 'form-control',
@@ -100,6 +113,10 @@ class ServiciosForm(ValidacionServicioMixin, ModelForm):
                 'rows': 3,
             }),
             'imagen': forms.FileInput(attrs={'class': 'form-control'}),
+            'fuente_imagen': forms.TextInput(attrs={
+                'class': 'form-control',
+                'maxlength': '150',
+            }),
         }
 
 
@@ -133,6 +150,10 @@ class ServiciosEditarForm(ValidacionServicioMixin, ModelForm):
             }),
             'imagen': forms.ClearableFileInput(attrs={
                 'class': 'form-control',
+            }),
+            'fuente_imagen': forms.TextInput(attrs={
+                'class': 'form-control',
+                'maxlength': '150',
             }),
             'estado': forms.CheckboxInput(attrs={
                 'class': 'form-check-input',

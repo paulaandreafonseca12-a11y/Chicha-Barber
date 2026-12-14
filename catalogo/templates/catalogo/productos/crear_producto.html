@@ -196,6 +196,16 @@
                                 {% endfor %}
                             </div>
 
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="{{ form.fuente_imagen.id_for_label }}">
+                                    Fuente / autoría de la imagen
+                                </label>
+                                {{ form.fuente_imagen }}
+                                {% for error in form.fuente_imagen.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
                             <!-- ESTADO -->
                             <div class="col-md-6 d-flex align-items-center">
                                 <div class="form-check form-switch mt-3">

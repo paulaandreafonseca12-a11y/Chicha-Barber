@@ -1,5 +1,5 @@
 (function () {
-  const captionText = 'Chicha Barber - Fuente propia';
+  const defaultSourceName = 'Chicha Barber - Fuente propia';
   const excludedSource = /(?:logo|avatar|perfil|comprobante)/i;
   const minimumWidth = 100;
   const minimumHeight = 70;
@@ -34,7 +34,8 @@
 
       const caption = document.createElement('small');
       caption.className = 'image-source-caption';
-      caption.textContent = captionText;
+      caption.textContent =
+        image.dataset.imageSourceName || defaultSourceName;
       caption.style.display = 'block';
       caption.style.width = '100%';
       caption.style.marginTop = '0.25rem';
@@ -77,6 +78,24 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     scanImages(document);
+
+    const carousel = document.getElementById('carouselBarber');
+    const carouselCaption = document.getElementById(
+      'carouselBarberSourceCaption'
+    );
+    if (carousel && carouselCaption) {
+      const updateCarouselCaption = function () {
+        const activeImage = carousel.querySelector(
+          '.carousel-item.active img'
+        );
+        const sourceName =
+          activeImage?.dataset.imageSourceName || defaultSourceName;
+        carouselCaption.textContent = `Fuente: ${sourceName}`;
+      };
+
+      updateCarouselCaption();
+      carousel.addEventListener('slid.bs.carousel', updateCarouselCaption);
+    }
 
     const observer = new MutationObserver(function (mutations) {
       mutations.forEach(function (mutation) {
