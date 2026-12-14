@@ -46,6 +46,7 @@
                                         <div class="mt-3">
                                             <small class="text-muted d-block mb-2">Imagen actual</small>
                                             <img src="{{ form.instance.imagen.url }}"
+                                                 data-image-source-name="{{ form.instance.fuente_imagen }}"
                                                  class="img-fluid rounded-3 border border-secondary border-opacity-25 shadow-sm"
                                                  style="max-height: 200px; object-fit: cover;"
                                                  alt="{{ form.instance.nombre }}">

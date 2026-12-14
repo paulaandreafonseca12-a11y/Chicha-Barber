@@ -41,6 +41,14 @@
                         </div>
 
                         <div class="mb-3">
+                            <label for="{{ form.fuente_imagen.id_for_label }}" class="form-label fw-semibold">Fuente / autoría de la imagen</label>
+                            {{ form.fuente_imagen }}
+                            {% if form.fuente_imagen.errors %}
+                                <div class="text-danger small">{{ form.fuente_imagen.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
                             <label for="{{ form.texto.id_for_label }}" class="form-label fw-semibold">Texto alternativo (Alt) *</label>
                             {{ form.texto }}
                             {% if form.texto.errors %}

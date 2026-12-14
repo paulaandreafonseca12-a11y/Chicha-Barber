@@ -8,7 +8,19 @@ media
 # Django Migrations
 **/migrations/*.py
 !**/migrations/__init__.py
+!catalogo/migrations/0001_initial.py
+!catalogo/migrations/0002_initial.py
+!catalogo/migrations/0003_alter_proveedor_correo_alter_proveedor_direccion_and_more.py
 !catalogo/migrations/0003_producto_catalogo_producto_nombre_normalizado_uniq.py
+!catalogo/migrations/0004_merge_20261210_1109.py
+!catalogo/migrations/0005_producto_fuente_imagen_promocion_fuente_imagen.py
+!configuraciones/migrations/0001_initial.py
+!configuraciones/migrations/0002_initial.py
+!configuraciones/migrations/0003_carrusel_fuente_imagen.py
+!reservas/migrations/0001_initial.py
+!usuarios/migrations/0001_initial.py
+!servicios/migrations/0004_servicios_fuente_imagen.py
+!servicios/migrations/0005_merge_20261210_1122.py
 
 # Assets
 node_modules/

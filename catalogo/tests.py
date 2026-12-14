@@ -24,6 +24,17 @@ class FormatoMonedaCOPTests(SimpleTestCase):
         self.assertEqual(format_cop(Decimal("-20000")), "-$ 20.000")
 
 
+class ImageSourceFormTests(SimpleTestCase):
+    def test_product_and_promotion_forms_expose_image_source(self):
+        for form_class in (
+            ProductoForm,
+            PromocionForm,
+            PromocionEditarForm,
+        ):
+            with self.subTest(form=form_class.__name__):
+                self.assertIn('fuente_imagen', form_class.base_fields)
+
+
 class ProductoSanitizacionXSSValidationTestCase(TestCase):
     """
     CP16 (CB-360) / HU-16: Sanitización y validación de caracteres en catálogo.

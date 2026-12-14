@@ -135,7 +135,7 @@
                         <td>
                             <div class="d-flex align-items-center">
                                 {% if promocion.imagen %}
-                                    <img src="{{ promocion.imagen.url }}" alt="{{ promocion.nombre }}" class="rounded me-3 border border-secondary border-opacity-25" style="width: 42px; height: 42px; object-fit: cover;">
+                                    <img src="{{ promocion.imagen.url }}" data-image-source-name="{{ promocion.fuente_imagen }}" alt="{{ promocion.nombre }}" class="rounded me-3 border border-secondary border-opacity-25" style="width: 42px; height: 42px; object-fit: cover;">
                                 {% else %}
                                     <div class="rounded me-3 d-flex align-items-center justify-content-center bg-secondary bg-opacity-10 border border-secondary border-opacity-25" style="width: 42px; height: 42px;">
                                         <i class="bi bi-image text-secondary fs-5"></i>
@@ -143,6 +143,7 @@
                                 {% endif %}
                                 <div>
                                     <h6 class="mb-0 fw-bold">{{ promocion.nombre }}</h6>
+                                    <small class="text-white-50">Fuente: {{ promocion.fuente_imagen|default:"Chicha Barber - Fuente propia" }}</small>
                                 </div>
                             </div>
                         </td>

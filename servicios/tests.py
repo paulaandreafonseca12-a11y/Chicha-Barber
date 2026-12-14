@@ -2,15 +2,24 @@ import os
 import shutil
 import tempfile
 from decimal import Decimal
+from django.db import IntegrityError, transaction
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from django.utils import timezone
 from catalogo.models import Promocion
-from .forms import CalificacionForm, ServiciosForm
+from .forms import CalificacionForm, ServiciosEditarForm, ServiciosForm
 from .models import Servicios, Calificacion
 
 TEMP_MEDIA_ROOT = tempfile.mkdtemp()
+
+
+class ImageSourceFormTests(SimpleTestCase):
+    def test_service_forms_expose_image_source(self):
+        for form_class in (ServiciosForm, ServiciosEditarForm):
+            with self.subTest(form=form_class.__name__):
+                self.assertIn('fuente_imagen', form_class.base_fields)
+
 
 @override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT)
 class ChichaBarberModelsTestCase(TestCase):
@@ -115,7 +124,7 @@ class ChichaBarberModelsTestCase(TestCase):
         shutil.rmtree(TEMP_MEDIA_ROOT, ignore_errors=True)
 
 
-class ServiciosFormValidationTests(SimpleTestCase):
+class ServiciosFormValidationTests(TestCase):
     def setUp(self):
         self.valid_data = {
             'nombre': 'Corte Fade 2',
@@ -190,6 +199,53 @@ class ServiciosFormValidationTests(SimpleTestCase):
             form.cleaned_data['descripcion'],
             'Servicio completo y profesional.'
         )
+
+    def test_rejects_duplicate_service_name_case_insensitively(self):
+        Servicios.objects.create(
+            nombre='Corte clásico',
+            precio=Decimal('25000.00'),
+            duracion=30,
+            descripcion='Corte tradicional con acabado profesional.',
+        )
+        self.valid_data['nombre'] = 'CORTE CLÁSICO'
+
+        form = ServiciosForm(data=self.valid_data)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn('nombre', form.errors)
+
+    def test_allows_editing_service_without_changing_its_name(self):
+        servicio = Servicios.objects.create(
+            nombre='Corte clásico',
+            precio=Decimal('25000.00'),
+            duracion=30,
+            descripcion='Corte tradicional con acabado profesional.',
+        )
+        data = {
+            **self.valid_data,
+            'nombre': 'Corte clásico',
+        }
+
+        form = ServiciosForm(data=data, instance=servicio)
+
+        self.assertTrue(form.is_valid(), form.errors)
+
+    def test_database_rejects_duplicate_service_name(self):
+        Servicios.objects.create(
+            nombre='Corte clásico',
+            precio=Decimal('25000.00'),
+            duracion=30,
+            descripcion='Corte tradicional con acabado profesional.',
+        )
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Servicios.objects.create(
+                    nombre='Corte clásico',
+                    precio=Decimal('25000.00'),
+                    duracion=30,
+                    descripcion='Otro texto descriptivo para este servicio.',
+                )
 
 
 class CalificacionFormValidationTests(TestCase):
