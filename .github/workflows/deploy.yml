@@ -7,23 +7,22 @@ on:
 jobs:
   testeo:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Obtener el código
-      uses: actions/checkout@v4
+      - name: Obtener el código
+        uses: actions/checkout@v4
 
-    - name: Configurar Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-    - name: Instalar dependencias
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install pytest pytest-django
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-django
 
-    - name: Ejecutar pruebas con Pytest
-      run: |
-        cd Chicha-Barber2
-        pytest usuarios/tests.py --ds=config.settings
+      - name: Ejecutar pruebas con Pytest
+        run: |
+          cd Chicha-Barber2
+          pytest usuarios/tests.py --ds=config.settings
