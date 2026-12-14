@@ -25,5 +25,5 @@ jobs:
 
     - name: Ejecutar pruebas con Pytest
       run: |
-        cd Django 
+        cd Chicha-Barber2
         pytest usuarios/tests.py --ds=config.settings
