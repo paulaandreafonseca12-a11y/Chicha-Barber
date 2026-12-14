@@ -134,6 +134,7 @@ class UsuarioModelTest(TestCase):
             'password': 'wrongpassword'
         })
         self.assertEqual(response.status_code, 200)  # se queda en la página
+        self.assertContains(response, response.context['form'].non_field_errors()[0])
 
     def test_usuario_inactivo_no_puede_login(self):
         """Un usuario inactivo no puede iniciar sesión"""
