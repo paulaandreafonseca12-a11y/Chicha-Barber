@@ -7,7 +7,7 @@ services:
     expose:
       - "8000"
     environment:
-      - DEBUG=0 
+      - DEBUG=1
 
   caddy:
     image: caddy:2
