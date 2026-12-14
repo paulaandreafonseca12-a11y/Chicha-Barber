@@ -28,6 +28,12 @@
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ request.GET.next }}">
 
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger py-2" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
             <!-- EMAIL -->
             <label class="form-label cb-label">Correo Electrónico</label>
             <div class="position-relative mb-1">
@@ -39,9 +45,13 @@
                     class="cb-input"
                     placeholder="correo@ejemplo.com"
                     autocomplete="email"
+                    value="{{ form.username.value|default:'' }}"
                     required
                 >
             </div>
+            {% for error in form.username.errors %}
+                <div class="text-danger small mb-2" role="alert">{{ error }}</div>
+            {% endfor %}
             <div class="text-danger small mb-2" id="err-username"></div>
 
             <!-- PASSWORD -->
@@ -57,6 +67,9 @@
                     autocomplete="current-password"
                     required
                 >
+                {% for error in form.password.errors %}
+                    <div class="text-danger small mb-2" role="alert">{{ error }}</div>
+                {% endfor %}
                 <button type="button" class="pwd-toggle-btn" id="toggle-password" aria-label="Mostrar u ocultar contraseña" tabindex="-1">
                     <i class="bi bi-eye"></i>
                 </button>
@@ -134,13 +147,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 e.preventDefault();
                 inputEmail.focus();
             }
-        });
-    }
-
-    // Control de formato para la contraseña (sin espacios accidentales)
-    if (inputPassword) {
-        inputPassword.addEventListener('input', function() {
-            this.value = this.value.replace(/\s/g, '');
         });
     }
 

@@ -18,6 +18,7 @@ media
 !configuraciones/migrations/0002_initial.py
 !configuraciones/migrations/0003_carrusel_fuente_imagen.py
 !reservas/migrations/0001_initial.py
+!reservas/migrations/0003_reserva_medio_pago.py
 !usuarios/migrations/0001_initial.py
 !servicios/migrations/0004_servicios_fuente_imagen.py
 !servicios/migrations/0005_merge_20261210_1122.py
