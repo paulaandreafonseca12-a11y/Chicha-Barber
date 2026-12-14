@@ -167,6 +167,7 @@ class ProductoForm(forms.ModelForm):
             'codigo_marca',
             'precio',
             'imagen',
+            'fuente_imagen',
             'estado',
         ]
 
@@ -215,6 +216,13 @@ class ProductoForm(forms.ModelForm):
                 }
             ),
 
+            'fuente_imagen': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'maxlength': '150',
+                }
+            ),
+
             'estado': forms.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
@@ -229,6 +237,7 @@ class ProductoForm(forms.ModelForm):
             'codigo_marca': 'Marca',
             'precio': 'Precio de venta actual',
             'imagen': 'Imagen',
+            'fuente_imagen': 'Fuente / autoría de la imagen',
             'estado': 'Activo',
         }
 
@@ -743,6 +752,7 @@ class PromocionForm(ValidacionPromocionMixin, forms.ModelForm):
             'fecha_fin',
             'descripcion',
             'imagen',
+            'fuente_imagen',
             'estado',
         ]
 
@@ -807,6 +817,13 @@ class PromocionForm(ValidacionPromocionMixin, forms.ModelForm):
                 }
             ),
 
+            'fuente_imagen': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'maxlength': '150',
+                }
+            ),
+
             'estado': forms.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
@@ -823,6 +840,7 @@ class PromocionForm(ValidacionPromocionMixin, forms.ModelForm):
             'fecha_fin': 'Fecha de Fin',
             'descripcion': 'Descripción',
             'imagen': 'Imagen',
+            'fuente_imagen': 'Fuente / autoría de la imagen',
             'estado': 'Activo',
         }
 
@@ -939,6 +957,7 @@ class PromocionEditarForm(ValidacionPromocionMixin, forms.ModelForm):
             'fecha_fin',
             'descripcion',
             'imagen',
+            'fuente_imagen',
             'estado',
         ]
 
@@ -1002,6 +1021,13 @@ class PromocionEditarForm(ValidacionPromocionMixin, forms.ModelForm):
                 }
             ),
 
+            'fuente_imagen': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'maxlength': '150',
+                }
+            ),
+
             'estado': forms.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
@@ -1018,6 +1044,7 @@ class PromocionEditarForm(ValidacionPromocionMixin, forms.ModelForm):
             'fecha_fin': 'Fecha de Fin',
             'descripcion': 'Descripción',
             'imagen': 'Imagen',
+            'fuente_imagen': 'Fuente / autoría de la imagen',
             'estado': 'Activo',
         }
 

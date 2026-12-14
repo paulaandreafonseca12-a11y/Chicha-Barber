@@ -68,7 +68,7 @@
                             <td class="ps-4">
                                 <div class="d-flex align-items-center">
                                     {% if carrusel.imagen %}
-                                        <img src="{{ carrusel.imagen.url }}" alt="{{ carrusel.titulo }}" class="rounded shadow-sm me-3 servicios-listado-carrusel__img-1">
+                                        <img src="{{ carrusel.imagen.url }}" data-image-source-name="{{ carrusel.fuente_imagen }}" alt="{{ carrusel.titulo }}" class="rounded shadow-sm me-3 servicios-listado-carrusel__img-1">
                                     {% else %}
                                         <div class="bg-secondary bg-opacity-25 rounded d-flex align-items-center justify-content-center me-3 servicios-listado-carrusel__div-2">
                                             <i class="bi bi-image text-white-50 fs-4"></i>
@@ -76,6 +76,9 @@
                                     {% endif %}
                                     <div>
                                         <h6 class="mb-0 fw-bold">{{ carrusel.titulo }}</h6>
+                                        <small class="text-white-50">
+                                            Fuente: {{ carrusel.fuente_imagen|default:"Chicha Barber - Fuente propia" }}
+                                        </small>
                                     </div>
                                 </div>
                             </td>

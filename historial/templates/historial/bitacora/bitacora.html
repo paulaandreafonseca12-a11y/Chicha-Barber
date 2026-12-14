@@ -257,6 +257,7 @@
                                 {% if b.codigo_producto.imagen %}
 
                                     <img src="{{ b.codigo_producto.imagen.url }}"
+                                         data-image-source-name="{{ b.codigo_producto.fuente_imagen }}"
                                          class="rounded me-3"
                                          width="45"
                                          height="45"

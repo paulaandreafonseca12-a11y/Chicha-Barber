@@ -1,7 +1,30 @@
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 from usuarios.models import Usuario
 from configuraciones.models import Carrusel, Configuracion
+from configuraciones.forms import CarruselForm
+
+
+class CarruselFormTests(SimpleTestCase):
+    def test_source_name_is_saved_as_form_data(self):
+        form = CarruselForm(data={
+            'nombre': 'Banner Principal',
+            'texto': 'Bienvenido a Chicha Barber',
+            'fuente_imagen': 'Estudio Barber',
+        })
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data['fuente_imagen'], 'Estudio Barber')
+
+    def test_source_name_can_be_blank(self):
+        form = CarruselForm(data={
+            'nombre': 'Banner Principal',
+            'texto': 'Bienvenido a Chicha Barber',
+            'fuente_imagen': '   ',
+        })
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data['fuente_imagen'], '')
 
 
 class CarruselModelTestCase(TestCase):
